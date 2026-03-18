@@ -1,0 +1,3012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BioDx Guide — Intelligent Diagnostic Insights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===================== RESET & ROOT ===================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bur: #7B0020;
+  --bur-d: #5A0016;
+  --bur-l: #9B2942;
+  --bur-xl: #C85070;
+  --bur-pale: #FDF0F2;
+  --bur-ghost: #FAE8EC;
+  --sage: #7A9B6A;
+  --sage-l: #B8D4A8;
+  --sage-pale: #EEF5E9;
+  --gold: #C9973A;
+  --gold-pale: #FDF5E6;
+  --beige: #F8F4F0;
+  --beige-d: #EDE7DF;
+  --beige-dd: #D8CFCA;
+  --charcoal: #1E1E22;
+  --ink: #2D2D35;
+  --mid: #5A5A68;
+  --muted: #8C8C9A;
+  --white: #FFFFFF;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.05);
+  --shadow-bur: 0 8px 32px rgba(123,0,32,0.20);
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-full: 9999px;
+  --transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+}
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--beige);
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+h1,h2,h3,h4 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+button { font-family: 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
+input, select, textarea { font-family: 'Plus Jakarta Sans', sans-serif; }
+a { text-decoration: none; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--beige-d); }
+::-webkit-scrollbar-thumb { background: var(--bur-l); border-radius: 3px; }
+
+/* ===================== LAYOUT ===================== */
+.app-shell { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 260px;
+  background: var(--white);
+  border-right: 1px solid var(--beige-d);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0;
+  height: 100vh;
+  z-index: 200;
+  transition: var(--transition);
+  box-shadow: var(--shadow-md);
+}
+.sidebar-logo {
+  padding: 1.5rem 1.5rem 1rem;
+  border-bottom: 1px solid var(--beige-d);
+}
+.logo-mark {
+  display: flex; align-items: center; gap: 10px;
+}
+.logo-icon {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--bur), var(--bur-xl));
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  box-shadow: var(--shadow-bur);
+}
+.logo-text { line-height: 1; }
+.logo-text .brand { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--bur); font-weight: 700; }
+.logo-text .tagline { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
+.sidebar-user {
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--beige-d);
+}
+.user-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--bur-ghost), var(--bur-pale));
+  border: 2px solid var(--bur-l);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 600; color: var(--bur);
+}
+.user-info .name { font-size: 0.85rem; font-weight: 600; color: var(--ink); }
+.user-info .plan {
+  font-size: 0.7rem; font-weight: 600;
+  color: var(--gold);
+  text-transform: uppercase; letter-spacing: 0.05em;
+  display: flex; align-items: center; gap: 4px;
+}
+.plan-badge {
+  background: var(--gold-pale);
+  color: var(--gold);
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: var(--r-full);
+  border: 1px solid rgba(201,151,58,0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.plan-badge.free { background: var(--beige); color: var(--mid); border-color: var(--beige-d); }
+
+.sidebar-nav { flex: 1; padding: 1rem 0; overflow-y: auto; }
+.nav-section-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  padding: 0.75rem 1.5rem 0.4rem;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.625rem 1.25rem;
+  margin: 2px 0.75rem;
+  border-radius: var(--r-md);
+  color: var(--mid);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  border: none;
+  background: none;
+  width: calc(100% - 1.5rem);
+  text-align: left;
+}
+.nav-item:hover { background: var(--beige); color: var(--ink); }
+.nav-item.active { background: var(--bur-pale); color: var(--bur); font-weight: 600; }
+.nav-item .nav-icon { width: 20px; text-align: center; font-size: 16px; }
+.nav-item .nav-badge {
+  margin-left: auto;
+  background: var(--bur);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--r-full);
+}
+.nav-item .pro-lock {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--gold);
+}
+.sidebar-footer {
+  padding: 1rem;
+  border-top: 1px solid var(--beige-d);
+}
+.upgrade-card {
+  background: linear-gradient(135deg, var(--bur), var(--bur-xl));
+  border-radius: var(--r-md);
+  padding: 1rem;
+  color: white;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.upgrade-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-bur); }
+.upgrade-card h4 { font-family: 'Playfair Display', serif; font-size: 0.95rem; margin-bottom: 0.3rem; }
+.upgrade-card p { font-size: 0.75rem; opacity: 0.85; line-height: 1.4; margin-bottom: 0.75rem; }
+.upgrade-btn {
+  background: white;
+  color: var(--bur);
+  border: none;
+  padding: 0.4rem 1rem;
+  border-radius: var(--r-full);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  transition: var(--transition);
+}
+.upgrade-btn:hover { background: var(--bur-pale); }
+
+/* Main content */
+.main-content { margin-left: 260px; flex: 1; min-height: 100vh; }
+.top-bar {
+  background: var(--white);
+  border-bottom: 1px solid var(--beige-d);
+  padding: 0 2rem;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+.top-bar-left { display: flex; flex-direction: column; }
+.top-bar-left h1 { font-size: 1.2rem; color: var(--charcoal); font-weight: 700; line-height: 1; }
+.top-bar-left p { font-size: 0.75rem; color: var(--muted); margin-top: 2px; font-family: 'Plus Jakarta Sans', sans-serif; }
+.top-bar-right { display: flex; align-items: center; gap: 12px; }
+.icon-btn {
+  width: 38px; height: 38px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--beige-d);
+  background: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--mid);
+}
+.icon-btn:hover { background: var(--beige); border-color: var(--beige-dd); }
+.notification-dot { position: relative; }
+.notification-dot::after {
+  content: '';
+  position: absolute;
+  top: 6px; right: 6px;
+  width: 8px; height: 8px;
+  background: var(--bur);
+  border-radius: 50%;
+  border: 2px solid white;
+}
+.page-content { padding: 2rem; min-height: calc(100vh - 64px); }
+
+/* ===================== PAGES ===================== */
+.page { display: none; }
+.page.active { display: block; animation: pageIn 0.3s ease; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ===================== DASHBOARD HOME ===================== */
+.welcome-banner {
+  background: linear-gradient(135deg, var(--bur-d) 0%, var(--bur) 50%, var(--bur-l) 100%);
+  border-radius: var(--r-xl);
+  padding: 2rem 2.5rem;
+  color: white;
+  margin-bottom: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.welcome-banner::before {
+  content: '';
+  position: absolute;
+  top: -50px; right: -30px;
+  width: 280px; height: 280px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 50%;
+}
+.welcome-banner::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; right: 100px;
+  width: 180px; height: 180px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 50%;
+}
+.welcome-banner h2 { font-size: 1.7rem; margin-bottom: 0.4rem; position: relative; }
+.welcome-banner p { opacity: 0.85; font-size: 0.9rem; margin-bottom: 1.5rem; position: relative; max-width: 500px; }
+.banner-actions { display: flex; gap: 1rem; flex-wrap: wrap; position: relative; }
+.btn-white {
+  background: white;
+  color: var(--bur);
+  border: none;
+  padding: 0.625rem 1.5rem;
+  border-radius: var(--r-full);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex; align-items: center; gap: 6px;
+}
+.btn-white:hover { background: var(--bur-pale); transform: translateY(-1px); }
+.btn-outline-white {
+  background: rgba(255,255,255,0.15);
+  color: white;
+  border: 1.5px solid rgba(255,255,255,0.4);
+  padding: 0.625rem 1.5rem;
+  border-radius: var(--r-full);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn-outline-white:hover { background: rgba(255,255,255,0.25); }
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.stat-card {
+  background: var(--white);
+  border-radius: var(--r-lg);
+  padding: 1.25rem;
+  border: 1px solid var(--beige-d);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  cursor: default;
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.stat-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; }
+.stat-icon {
+  width: 40px; height: 40px;
+  border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.stat-trend { font-size: 0.72rem; font-weight: 600; padding: 3px 8px; border-radius: var(--r-full); }
+.trend-up { background: var(--sage-pale); color: var(--sage); }
+.trend-warn { background: var(--gold-pale); color: var(--gold); }
+.trend-neutral { background: var(--beige-d); color: var(--mid); }
+.stat-number { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--charcoal); line-height: 1; }
+.stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+.dashboard-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; }
+.card {
+  background: var(--white);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--beige-d);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.card-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--beige-d);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.card-header h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.card-body { padding: 1.5rem; }
+.card-action { font-size: 0.78rem; color: var(--bur); font-weight: 600; cursor: pointer; }
+
+/* Recent Checks */
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--beige);
+}
+.check-item:last-child { border-bottom: none; padding-bottom: 0; }
+.check-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.check-info { flex: 1; }
+.check-info .title { font-size: 0.875rem; font-weight: 600; color: var(--ink); }
+.check-info .meta { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+.check-risk {
+  font-size: 0.72rem; font-weight: 700;
+  padding: 4px 10px; border-radius: var(--r-full);
+}
+.risk-low { background: var(--sage-pale); color: var(--sage); }
+.risk-med { background: var(--gold-pale); color: var(--gold); }
+.risk-high { background: var(--bur-pale); color: var(--bur); }
+
+/* Quick Actions */
+.quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.qa-btn {
+  background: var(--beige);
+  border: 1px solid var(--beige-d);
+  border-radius: var(--r-md);
+  padding: 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.qa-btn:hover { background: var(--bur-pale); border-color: rgba(123,0,32,0.2); }
+.qa-btn .qa-icon { font-size: 24px; }
+.qa-btn .qa-label { font-size: 0.78rem; font-weight: 600; color: var(--ink); }
+.qa-btn .qa-desc { font-size: 0.7rem; color: var(--muted); }
+
+/* Health Score Ring */
+.health-score-container { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.ring-wrapper { position: relative; width: 140px; height: 140px; }
+.ring-svg { transform: rotate(-90deg); }
+.ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.ring-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: var(--charcoal); line-height: 1; }
+.ring-label { font-size: 0.72rem; color: var(--muted); }
+.score-legend { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.legend-label { color: var(--muted); flex: 1; }
+.legend-val { font-weight: 600; color: var(--ink); }
+
+/* ===================== SYMPTOM CHECKER ===================== */
+.checker-layout { display: grid; grid-template-columns: 1fr 380px; gap: 1.5rem; align-items: start; }
+.checker-panel { background: var(--white); border-radius: var(--r-xl); border: 1px solid var(--beige-d); box-shadow: var(--shadow-md); overflow: hidden; }
+.checker-step { display: none; }
+.checker-step.active { display: block; }
+.checker-header {
+  padding: 1.75rem 2rem;
+  border-bottom: 1px solid var(--beige-d);
+  background: linear-gradient(to right, var(--bur-pale), white);
+}
+.checker-header h2 { font-size: 1.4rem; color: var(--charcoal); margin-bottom: 0.25rem; }
+.checker-header p { font-size: 0.85rem; color: var(--muted); }
+.progress-bar-wrap { padding: 0 2rem 0; margin-top: -1px; background: var(--white); }
+.progress-steps { display: flex; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--beige-d); }
+.pstep { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 600; }
+.pstep-num {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.72rem; font-weight: 700;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+.pstep.done .pstep-num { background: var(--sage); color: white; }
+.pstep.active .pstep-num { background: var(--bur); color: white; }
+.pstep.inactive .pstep-num { background: var(--beige-d); color: var(--muted); }
+.pstep.done .pstep-label { color: var(--sage); }
+.pstep.active .pstep-label { color: var(--bur); }
+.pstep.inactive .pstep-label { color: var(--muted); }
+.pstep-line { flex: 1; height: 2px; margin: 0 6px; border-radius: 1px; transition: var(--transition); }
+.pstep-line.done { background: var(--sage); }
+.pstep-line.inactive { background: var(--beige-d); }
+
+.checker-body { padding: 2rem; }
+
+/* Body system selector */
+.body-systems { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1.5rem; }
+.system-btn {
+  background: var(--beige);
+  border: 1.5px solid var(--beige-d);
+  border-radius: var(--r-md);
+  padding: 0.875rem 0.75rem;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+}
+.system-btn:hover { border-color: var(--bur-l); background: var(--bur-pale); }
+.system-btn.active { border-color: var(--bur); background: var(--bur-pale); }
+.system-btn .sys-icon { font-size: 22px; }
+.system-btn .sys-name { font-size: 0.72rem; font-weight: 600; color: var(--ink); }
+.system-btn .sys-count { font-size: 0.65rem; color: var(--muted); }
+
+/* Symptom grid */
+.symptom-search {
+  position: relative;
+  margin-bottom: 1rem;
+}
+.symptom-search input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  border: 1.5px solid var(--beige-d);
+  border-radius: var(--r-md);
+  font-size: 0.875rem;
+  background: var(--beige);
+  color: var(--ink);
+  outline: none;
+  transition: var(--transition);
+}
+.symptom-search input:focus { border-color: var(--bur); background: white; box-shadow: 0 0 0 4px rgba(123,0,32,0.06); }
+.symptom-search .search-icon { position: absolute; left: 0.875rem; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; }
+.symptoms-list { display: flex; flex-wrap: wrap; gap: 0.5rem; max-height: 260px; overflow-y: auto; padding-right: 4px; }
+.sym-pill {
+  padding: 0.4rem 0.875rem;
+  border-radius: var(--r-full);
+  border: 1.5px solid var(--beige-d);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  background: var(--white);
+  color: var(--ink);
+  display: flex; align-items: center; gap: 5px;
+  user-select: none;
+}
+.sym-pill:hover { border-color: var(--bur-l); color: var(--bur); background: var(--bur-pale); }
+.sym-pill.selected { background: var(--bur); color: white; border-color: var(--bur); }
+.sym-pill .sym-sev { font-size: 10px; opacity: 0.7; }
+.selected-count {
+  text-align: right;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+.selected-count span { color: var(--bur); font-weight: 700; }
+
+/* Severity slider */
+.sev-section { margin-bottom: 1.5rem; }
+.sev-section label { font-size: 0.85rem; font-weight: 600; color: var(--ink); display: block; margin-bottom: 0.75rem; }
+.slider-track { position: relative; }
+.pain-scale {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 0.5rem;
+}
+.pain-cell {
+  flex: 1;
+  height: 32px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; font-weight: 700;
+  transition: var(--transition);
+  opacity: 0.35;
+  border: 2px solid transparent;
+}
+.pain-cell.selected { opacity: 1; border-color: rgba(0,0,0,0.2); transform: scale(1.05); }
+.pain-scale-labels { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); }
+
+/* Duration & profile */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 0.8rem; font-weight: 600; color: var(--mid); }
+.form-group select, .form-group input {
+  padding: 0.625rem 0.875rem;
+  border: 1.5px solid var(--beige-d);
+  border-radius: var(--r-md);
+  font-size: 0.875rem;
+  background: var(--beige);
+  color: var(--ink);
+  outline: none;
+  transition: var(--transition);
+  appearance: none;
+  -webkit-appearance: none;
+}
+.form-group select:focus, .form-group input:focus { border-color: var(--bur); background: white; }
+.form-group textarea {
+  padding: 0.75rem 0.875rem;
+  border: 1.5px solid var(--beige-d);
+  border-radius: var(--r-md);
+  font-size: 0.875rem;
+  background: var(--beige);
+  color: var(--ink);
+  outline: none;
+  transition: var(--transition);
+  resize: vertical;
+  min-height: 80px;
+}
+.form-group textarea:focus { border-color: var(--bur); background: white; }
+.full-col { grid-column: 1 / -1; }
+
+/* Toggle row */
+.toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid var(--beige); }
+.toggle-row:last-child { border-bottom: none; }
+.toggle-label { font-size: 0.85rem; font-weight: 500; color: var(--ink); }
+.toggle-desc { font-size: 0.75rem; color: var(--muted); }
+.toggle {
+  position: relative;
+  width: 40px; height: 22px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.toggle input { opacity: 0; width: 0; height: 0; }
+.toggle-track {
+  position: absolute; inset: 0;
+  background: var(--beige-d);
+  border-radius: 11px;
+  transition: var(--transition);
+}
+.toggle input:checked + .toggle-track { background: var(--bur); }
+.toggle-thumb {
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 16px; height: 16px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  transition: var(--transition);
+}
+.toggle input:checked ~ .toggle-thumb { transform: translateX(18px); }
+
+.checker-footer {
+  padding: 1.25rem 2rem;
+  border-top: 1px solid var(--beige-d);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--beige);
+}
+.btn-primary {
+  background: var(--bur);
+  color: white;
+  border: none;
+  padding: 0.75rem 2rem;
+  border-radius: var(--r-full);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex; align-items: center; gap: 8px;
+  box-shadow: var(--shadow-bur);
+}
+.btn-primary:hover { background: var(--bur-d); transform: translateY(-1px); box-shadow: 0 12px 40px rgba(123,0,32,0.3); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn-secondary {
+  background: white;
+  color: var(--ink);
+  border: 1.5px solid var(--beige-d);
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--r-full);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn-secondary:hover { background: var(--beige); border-color: var(--beige-dd); }
+.btn-sage {
+  background: var(--sage);
+  color: white;
+  border: none;
+  padding: 0.75rem 2rem;
+  border-radius: var(--r-full);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 16px rgba(122,155,106,0.3);
+}
+.btn-sage:hover { background: #668855; transform: translateY(-1px); }
+
+/* Live preview panel */
+.live-preview {
+  background: var(--white);
+  border-radius: var(--r-xl);
+  border: 1px solid var(--beige-d);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  position: sticky;
+  top: 80px;
+}
+.lp-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--beige-d);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.lp-header h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--ink); }
+.lp-status {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 0.72rem; font-weight: 600;
+  color: var(--sage);
+}
+.pulse-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--sage);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+.lp-body { padding: 1.25rem; }
+.lp-selected-symptoms { display: flex; flex-wrap: wrap; gap: 6px; min-height: 40px; margin-bottom: 1rem; }
+.lp-sym-tag {
+  display: flex; align-items: center; gap: 5px;
+  background: var(--bur-pale);
+  color: var(--bur);
+  padding: 4px 10px;
+  border-radius: var(--r-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.lp-sym-tag button { background: none; border: none; color: var(--bur); cursor: pointer; font-size: 12px; line-height: 1; padding: 0; margin-left: 2px; }
+.lp-empty { font-size: 0.8rem; color: var(--muted); font-style: italic; }
+
+.risk-meter { margin-bottom: 1rem; }
+.risk-meter-label { display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 6px; }
+.risk-meter-label span:first-child { font-weight: 600; color: var(--ink); }
+.risk-meter-label span:last-child { font-weight: 700; color: var(--bur); }
+.risk-bar-track { height: 8px; background: var(--beige-d); border-radius: 4px; overflow: hidden; }
+.risk-bar-fill { height: 100%; border-radius: 4px; transition: width 0.5s ease, background 0.5s ease; }
+
+.lp-predictions { display: flex; flex-direction: column; gap: 8px; }
+.pred-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 0.625rem;
+  background: var(--beige);
+  border-radius: var(--r-md);
+  transition: var(--transition);
+}
+.pred-item:hover { background: var(--bur-pale); }
+.pred-icon { font-size: 18px; width: 28px; text-align: center; }
+.pred-info { flex: 1; }
+.pred-name { font-size: 0.8rem; font-weight: 600; color: var(--ink); }
+.pred-confidence { font-size: 0.7rem; color: var(--muted); margin-top: 1px; }
+.pred-pct {
+  font-size: 0.78rem; font-weight: 700;
+  color: var(--bur);
+}
+.lp-divider { height: 1px; background: var(--beige-d); margin: 1rem 0; }
+.lp-hint { font-size: 0.75rem; color: var(--muted); line-height: 1.5; text-align: center; }
+
+/* ===================== RESULTS ===================== */
+.results-layout { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+.risk-hero {
+  background: linear-gradient(135deg, var(--bur-d) 0%, var(--bur) 55%, var(--bur-xl) 100%);
+  border-radius: var(--r-xl);
+  padding: 2.5rem;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-bur);
+}
+.risk-hero::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -50px;
+  width: 320px; height: 320px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 50%;
+}
+.risk-hero-content { display: grid; grid-template-columns: auto 1fr; gap: 2.5rem; align-items: center; position: relative; }
+.risk-circle { position: relative; width: 140px; height: 140px; flex-shrink: 0; }
+.risk-circle-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.risk-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; line-height: 1; }
+.risk-of { font-size: 0.7rem; opacity: 0.7; }
+.risk-details h2 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+.risk-details p { opacity: 0.85; font-size: 0.9rem; line-height: 1.6; max-width: 500px; margin-bottom: 1.25rem; }
+.risk-chips { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.risk-chip {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 5px 14px;
+  border-radius: var(--r-full);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.risk-chip.highlight { background: rgba(255,255,255,0.9); color: var(--bur); }
+
+.results-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.results-grid-3 { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; }
+
+.diagnosis-list { display: flex; flex-direction: column; gap: 1rem; }
+.diag-item {
+  border: 1.5px solid var(--beige-d);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  transition: var(--transition);
+  cursor: pointer;
+}
+.diag-item:hover { border-color: var(--bur-l); box-shadow: var(--shadow-md); }
+.diag-item.primary { border-color: var(--bur-l); }
+.diag-head {
+  display: flex; align-items: center; gap: 12px;
+  padding: 1rem 1.25rem;
+  background: var(--beige);
+}
+.diag-head.primary { background: var(--bur-pale); }
+.diag-icon { font-size: 22px; }
+.diag-meta { flex: 1; }
+.diag-meta h4 { font-size: 0.9rem; font-weight: 700; color: var(--ink); }
+.diag-meta p { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+.diag-conf {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
+}
+.conf-bar { width: 80px; height: 6px; background: var(--beige-d); border-radius: 3px; overflow: hidden; }
+.conf-fill { height: 100%; border-radius: 3px; background: var(--bur); transition: width 0.8s ease; }
+.conf-pct { font-size: 0.72rem; font-weight: 700; color: var(--bur); }
+.diag-body { padding: 1rem 1.25rem; display: none; }
+.diag-item.expanded .diag-body { display: block; }
+.diag-body p { font-size: 0.83rem; color: var(--mid); line-height: 1.6; margin-bottom: 0.75rem; }
+.diag-body ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.diag-body ul li { font-size: 0.8rem; color: var(--mid); display: flex; align-items: center; gap: 8px; }
+.diag-body ul li::before { content: '→'; color: var(--bur); font-weight: 700; }
+
+/* Tests */
+.test-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+.test-card {
+  border: 1.5px solid var(--beige-d);
+  border-radius: var(--r-md);
+  padding: 1rem 1.25rem;
+  display: flex; align-items: flex-start; gap: 12px;
+  transition: var(--transition);
+  cursor: pointer;
+}
+.test-card:hover { border-color: var(--sage-l); background: var(--sage-pale); }
+.test-card.priority-1 { border-left: 4px solid var(--bur); }
+.test-card.priority-2 { border-left: 4px solid var(--gold); }
+.test-card.priority-3 { border-left: 4px solid var(--sage); }
+.test-icon { font-size: 22px; flex-shrink: 0; }
+.test-info h4 { font-size: 0.875rem; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.test-info p { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+.test-info .test-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+.test-tag {
+  font-size: 0.68rem; font-weight: 700;
+  padding: 2px 8px; border-radius: var(--r-full);
+  text-transform: uppercase; letter-spacing: 0.03em;
+}
+.tag-urgent { background: var(--bur-pale); color: var(--bur); }
+.tag-rec { background: var(--gold-pale); color: var(--gold); }
+.tag-opt { background: var(--sage-pale); color: var(--sage); }
+.tag-type { background: var(--beige-d); color: var(--mid); }
+
+/* Bio explanations */
+.bio-accordion { display: flex; flex-direction: column; gap: 0.75rem; }
+.bio-item {
+  border: 1.5px solid var(--beige-d);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.bio-item:hover { border-color: var(--bur-l); }
+.bio-head {
+  display: flex; align-items: center; gap: 12px;
+  padding: 1rem 1.25rem;
+}
+.bio-icon {
+  width: 40px; height: 40px;
+  border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.bio-head-text { flex: 1; }
+.bio-head-text h4 { font-size: 0.875rem; font-weight: 700; color: var(--ink); }
+.bio-head-text p { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+.bio-arrow { font-size: 14px; color: var(--muted); transition: transform 0.3s; }
+.bio-item.expanded .bio-arrow { transform: rotate(180deg); }
+.bio-content { display: none; padding: 0 1.25rem 1.25rem; }
+.bio-item.expanded .bio-content { display: block; }
+.bio-content p { font-size: 0.83rem; color: var(--mid); line-height: 1.7; }
+
+/* Next steps timeline */
+.timeline { display: flex; flex-direction: column; gap: 0; }
+.timeline-item { display: flex; gap: 16px; position: relative; }
+.timeline-left { display: flex; flex-direction: column; align-items: center; }
+.tl-num {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--bur);
+  color: white;
+  font-size: 0.8rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.tl-line { width: 2px; flex: 1; background: var(--beige-d); margin: 4px 0; min-height: 24px; }
+.timeline-item:last-child .tl-line { display: none; }
+.tl-content { padding-bottom: 1.25rem; flex: 1; }
+.tl-content h4 { font-size: 0.875rem; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+.tl-content p { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+.tl-when { font-size: 0.72rem; font-weight: 700; color: var(--bur); margin-top: 5px; display: flex; align-items: center; gap: 4px; }
+
+/* ===================== HOSPITALS PRO ===================== */
+.pro-gate {
+  background: var(--white);
+  border-radius: var(--r-xl);
+  border: 2px dashed var(--beige-dd);
+  padding: 3rem 2rem;
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+}
+.pro-gate .gate-icon { font-size: 52px; }
+.pro-gate h2 { font-size: 1.5rem; color: var(--charcoal); }
+.pro-gate p { font-size: 0.9rem; color: var(--muted); max-width: 400px; line-height: 1.6; }
+.pro-features { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin: 0.5rem 0; }
+.pro-feat {
+  background: var(--gold-pale);
+  color: var(--gold);
+  border: 1px solid rgba(201,151,58,0.2);
+  padding: 5px 14px;
+  border-radius: var(--r-full);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), #E8B040);
+  color: white;
+  border: none;
+  padding: 0.875rem 2.5rem;
+  border-radius: var(--r-full);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 20px rgba(201,151,58,0.35);
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,151,58,0.45); }
+
+.hospital-layout { display: grid; grid-template-columns: 1fr 380px; gap: 1.5rem; }
+.hospital-filters {
+  background: var(--white);
+  border-radius: var(--r-xl);
+  border: 1px solid var(--beige-d);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  position: sticky;
+  top: 80px;
+}
+.filter-header { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--beige-d); }
+.filter-header h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.875rem; font-weight: 700; color: var(--ink); }
+.filter-body { padding: 1.25rem; }
+.filter-group { margin-bottom: 1.25rem; }
+.filter-group label { font-size: 0.78rem; font-weight: 700; color: var(--mid); display: block; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.filter-pill {
+  padding: 4px 12px;
+  border-radius: var(--r-full);
+  border: 1.5px solid var(--beige-d);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  background: var(--white);
+  color: var(--mid);
+}
+.filter-pill:hover { border-color: var(--bur-l); color: var(--bur); }
+.filter-pill.active { background: var(--bur); color: white; border-color: var(--bur); }
+.range-filter input[type="range"] {
+  width: 100%;
+  -webkit-appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--beige-d);
+  outline: none;
+  cursor: pointer;
+}
+.range-filter input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--bur);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(123,0,32,0.3);
+}
+.range-val { text-align: right; font-size: 0.78rem; font-weight: 700; color: var(--bur); margin-top: 4px; }
+
+.hospital-cards { display: flex; flex-direction: column; gap: 1rem; }
+.hospital-card {
+  background: var(--white);
+  border: 1.5px solid var(--beige-d);
+  border-radius: var(--r-lg);
+  padding: 1.25rem;
+  transition: var(--transition);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+.hospital-card:hover { border-color: var(--bur-l); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.hospital-card.top-pick { border-color: var(--bur); border-width: 2px; position: relative; }
+.top-pick-badge {
+  position: absolute;
+  top: -1px; right: 16px;
+  background: var(--bur);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 0 0 8px 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.hosp-top { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 0.875rem; }
+.hosp-avatar {
+  width: 48px; height: 48px;
+  border-radius: var(--r-md);
+  background: var(--bur-pale);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.hosp-info { flex: 1; }
+.hosp-info h4 { font-size: 0.9rem; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+.hosp-info p { font-size: 0.78rem; color: var(--muted); }
+.hosp-dist { font-size: 0.8rem; font-weight: 700; color: var(--bur); }
+.hosp-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 0.875rem; flex-wrap: wrap; }
+.hosp-tag {
+  background: var(--beige);
+  color: var(--mid);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: var(--r-full);
+}
+.hosp-rating { display: flex; align-items: center; gap: 3px; font-size: 0.78rem; font-weight: 700; color: var(--gold); }
+.hosp-match {
+  background: var(--sage-pale);
+  color: var(--sage);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--r-full);
+}
+.hosp-actions { display: flex; gap: 0.75rem; }
+.btn-sm-primary {
+  background: var(--bur);
+  color: white;
+  border: none;
+  padding: 0.45rem 1.1rem;
+  border-radius: var(--r-full);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  flex: 1;
+}
+.btn-sm-primary:hover { background: var(--bur-d); }
+.btn-sm-outline {
+  background: white;
+  color: var(--mid);
+  border: 1.5px solid var(--beige-d);
+  padding: 0.45rem 1.1rem;
+  border-radius: var(--r-full);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn-sm-outline:hover { background: var(--beige); border-color: var(--beige-dd); }
+
+/* ===================== AI CHAT ===================== */
+.chat-layout { display: grid; grid-template-columns: 1fr 300px; gap: 1.5rem; height: calc(100vh - 130px); }
+.chat-main {
+  background: var(--white);
+  border-radius: var(--r-xl);
+  border: 1px solid var(--beige-d);
+  box-shadow: var(--shadow-md);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.chat-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--beige-d);
+  display: flex; align-items: center; gap: 12px;
+  background: linear-gradient(to right, var(--bur-pale), white);
+}
+.chat-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--bur), var(--bur-xl));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  box-shadow: var(--shadow-bur);
+}
+.chat-header-info h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--ink); }
+.chat-header-info p { font-size: 0.75rem; color: var(--sage); display: flex; align-items: center; gap: 5px; }
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.chat-msg { display: flex; gap: 10px; }
+.chat-msg.user { flex-direction: row-reverse; }
+.msg-av {
+  width: 34px; height: 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; flex-shrink: 0;
+}
+.msg-av.ai { background: linear-gradient(135deg, var(--bur), var(--bur-xl)); color: white; }
+.msg-av.user { background: var(--beige-d); color: var(--mid); }
+.msg-bubble {
+  max-width: 72%;
+  padding: 0.875rem 1.1rem;
+  border-radius: 18px;
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+.chat-msg.ai .msg-bubble { background: var(--beige); color: var(--ink); border-radius: 4px 18px 18px 18px; }
+.chat-msg.user .msg-bubble { background: var(--bur); color: white; border-radius: 18px 4px 18px 18px; }
+.msg-time { font-size: 0.68rem; color: var(--muted); margin-top: 4px; }
+.chat-msg.user .msg-time { text-align: right; }
+.typing-ind { display: flex; gap: 4px; padding: 0.5rem 0; }
+.t-dot { width: 8px; height: 8px; background: var(--muted); border-radius: 50%; animation: tdot 1.4s infinite ease-in-out; }
+.t-dot:nth-child(2) { animation-delay: 0.2s; }
+.t-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes tdot { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-8px)} }
+
+.chat-input-area {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--beige-d);
+  background: var(--beige);
+}
+.quick-prompts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 0.75rem; }
+.qp-btn {
+  padding: 4px 12px;
+  border-radius: var(--r-full);
+  border: 1.5px solid rgba(123,0,32,0.2);
+  background: white;
+  color: var(--bur);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.qp-btn:hover { background: var(--bur-pale); border-color: var(--bur); }
+.chat-input-row { display: flex; gap: 8px; align-items: flex-end; }
+.chat-input-row input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--beige-d);
+  border-radius: 14px;
+  font-size: 0.875rem;
+  background: white;
+  color: var(--ink);
+  outline: none;
+  transition: var(--transition);
+}
+.chat-input-row input:focus { border-color: var(--bur); box-shadow: 0 0 0 4px rgba(123,0,32,0.06); }
+.send-btn {
+  width: 44px; height: 44px;
+  background: var(--bur);
+  border: none;
+  border-radius: 14px;
+  color: white;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  transition: var(--transition);
+  flex-shrink: 0;
+  box-shadow: var(--shadow-bur);
+}
+.send-btn:hover { background: var(--bur-d); transform: scale(1.05); }
+.chat-sidebar-panel {
+  display: flex; flex-direction: column; gap: 1rem;
+  overflow-y: auto;
+}
+
+/* ===================== HEALTH TRACKER ===================== */
+.tracker-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.metric-card {
+  background: var(--white);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--beige-d);
+  box-shadow: var(--shadow-sm);
+  padding: 1.5rem;
+}
+.metric-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+.metric-header h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.875rem; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.chart-area { height: 120px; position: relative; }
+.sparkline { width: 100%; height: 100%; }
+.sparkline-path { fill: none; stroke: var(--bur); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sparkline-area { fill: url(#burGrad); opacity: 0.15; }
+.metric-value { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--charcoal); }
+.metric-sub { font-size: 0.78rem; color: var(--muted); display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+.trend-tag { font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: var(--r-full); }
+
+/* ===================== MODAL ===================== */
+.modal-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(30,30,34,0.65);
+  z-index: 500;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay.show { display: flex; }
+.modal {
+  background: white;
+  border-radius: var(--r-xl);
+  width: 480px;
+  max-width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.2);
+  animation: modalIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes modalIn { from { opacity: 0; transform: scale(0.92) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.modal-header {
+  padding: 1.5rem 1.75rem;
+  border-bottom: 1px solid var(--beige-d);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.modal-header h3 { font-size: 1.2rem; color: var(--charcoal); }
+.modal-close { background: none; border: none; font-size: 20px; color: var(--muted); cursor: pointer; padding: 4px; border-radius: 8px; transition: var(--transition); }
+.modal-close:hover { background: var(--beige-d); color: var(--ink); }
+.modal-body { padding: 1.5rem 1.75rem; }
+.pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.pricing-card {
+  border: 2px solid var(--beige-d);
+  border-radius: var(--r-lg);
+  padding: 1.25rem;
+  transition: var(--transition);
+  position: relative;
+}
+.pricing-card.featured { border-color: var(--bur); }
+.pricing-card .price { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 700; color: var(--charcoal); }
+.pricing-card .period { font-size: 0.78rem; color: var(--muted); }
+.pricing-card .plan-name { font-size: 0.85rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+.pricing-card ul { list-style: none; display: flex; flex-direction: column; gap: 6px; margin: 1rem 0; }
+.pricing-card ul li { font-size: 0.8rem; color: var(--mid); display: flex; align-items: flex-start; gap: 7px; }
+.pricing-card ul li .check { color: var(--sage); font-weight: 700; flex-shrink: 0; }
+.pricing-card ul li .lock { color: var(--muted); flex-shrink: 0; }
+
+/* ===================== LOADING ===================== */
+.analysis-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(248,244,240,0.97);
+  z-index: 400;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+.analysis-overlay.show { display: flex; }
+.analysis-spinner {
+  width: 72px; height: 72px;
+  border: 4px solid rgba(123,0,32,0.1);
+  border-top-color: var(--bur);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.analysis-overlay h2 { font-size: 1.75rem; color: var(--charcoal); }
+.analysis-overlay p { color: var(--muted); font-size: 0.9rem; }
+.analysis-steps { display: flex; flex-direction: column; gap: 10px; }
+.an-step { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--mid); }
+.an-check {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 2px solid var(--beige-d);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; transition: all 0.3s; flex-shrink: 0;
+}
+.an-check.done { background: var(--sage); border-color: var(--sage); color: white; }
+
+/* ===================== DISCLAIMER ===================== */
+.disclaimer {
+  background: #FFFBF0;
+  border: 1px solid rgba(201,151,58,0.3);
+  border-radius: var(--r-md);
+  padding: 0.875rem 1.25rem;
+  display: flex; gap: 10px;
+  font-size: 0.8rem;
+  color: #7A5F00;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 1024px) {
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .results-grid-2 { grid-template-columns: 1fr; }
+  .results-grid-3 { grid-template-columns: 1fr; }
+  .checker-layout { grid-template-columns: 1fr; }
+  .hospital-layout { grid-template-columns: 1fr; }
+  .chat-layout { grid-template-columns: 1fr; }
+  .tracker-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main-content { margin-left: 0; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .page-content { padding: 1rem; }
+  .risk-hero-content { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Analysis Overlay -->
+<div class="analysis-overlay" id="analysisOverlay">
+  <div class="analysis-spinner"></div>
+  <h2>Analyzing Symptoms</h2>
+  <p>Running BioDx diagnostic algorithms...</p>
+  <div class="analysis-steps">
+    <div class="an-step"><div class="an-check" id="ac1"></div> Symptom pattern recognition</div>
+    <div class="an-step"><div class="an-check" id="ac2"></div> Differential diagnosis mapping</div>
+    <div class="an-step"><div class="an-check" id="ac3"></div> Biological pathway analysis</div>
+    <div class="an-step"><div class="an-check" id="ac4"></div> Test protocol generation</div>
+    <div class="an-step"><div class="an-check" id="ac5"></div> Risk stratification</div>
+  </div>
+</div>
+
+<!-- Upgrade Modal -->
+<div class="modal-overlay" id="upgradeModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Upgrade to BioDx Pro</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:0.875rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.6;">Unlock the full power of BioDx Guide with hospital finder, advanced analytics, and unlimited AI consultations.</p>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="plan-name">Free</div>
+          <div class="price">$0 <span class="period">/mo</span></div>
+          <ul>
+            <li><span class="check">✓</span> 5 symptom checks/mo</li>
+            <li><span class="check">✓</span> Basic diagnosis</li>
+            <li><span class="check">✓</span> Test recommendations</li>
+            <li><span class="lock">🔒</span> Hospital finder</li>
+            <li><span class="lock">🔒</span> AI unlimited chat</li>
+            <li><span class="lock">🔒</span> PDF reports</li>
+          </ul>
+          <button class="btn-secondary" style="width:100%;border-radius:var(--r-full);font-size:0.82rem;" disabled>Current Plan</button>
+        </div>
+        <div class="pricing-card featured">
+          <div style="position:absolute;top:-1px;right:16px;background:var(--bur);color:white;font-size:0.62rem;font-weight:700;padding:3px 10px;border-radius:0 0 8px 8px;text-transform:uppercase;letter-spacing:0.05em;">Most Popular</div>
+          <div class="plan-name" style="color:var(--bur);">Pro</div>
+          <div class="price" style="color:var(--bur);">$9 <span class="period">/mo</span></div>
+          <ul>
+            <li><span class="check">✓</span> Unlimited checks</li>
+            <li><span class="check">✓</span> Advanced AI diagnosis</li>
+            <li><span class="check">✓</span> Priority test guide</li>
+            <li><span class="check">✓</span> Hospital & clinic finder</li>
+            <li><span class="check">✓</span> Unlimited AI chat</li>
+            <li><span class="check">✓</span> Downloadable PDF</li>
+          </ul>
+          <button class="btn-primary" style="width:100%;justify-content:center;" onclick="activatePro()">Upgrade Now →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- App Shell -->
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">
+        <div class="logo-icon">🧬</div>
+        <div class="logo-text">
+          <div class="brand">BioDx Guide</div>
+          <div class="tagline">Diagnostic Intelligence</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="user-avatar">AK</div>
+      <div class="user-info">
+        <div class="name">Ahmed Khan</div>
+        <div class="plan"><span class="plan-badge free" id="planBadge">Free</span></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <button class="nav-item active" onclick="navigate('dashboard', this)">
+        <span class="nav-icon">📊</span> Dashboard
+      </button>
+      <button class="nav-item" onclick="navigate('checker', this)">
+        <span class="nav-icon">🔍</span> Symptom Checker
+        <span class="nav-badge">New</span>
+      </button>
+      <button class="nav-item" onclick="navigate('results', this)">
+        <span class="nav-icon">📋</span> My Results
+      </button>
+      <button class="nav-item" onclick="navigate('chat', this)">
+        <span class="nav-icon">💬</span> AI Health Guide
+      </button>
+
+      <div class="nav-section-label">Advanced</div>
+      <button class="nav-item" onclick="navigate('hospitals', this)">
+        <span class="nav-icon">🏥</span> Hospital Finder
+        <span class="pro-lock">⭐</span>
+      </button>
+      <button class="nav-item" onclick="navigate('tracker', this)">
+        <span class="nav-icon">📈</span> Health Tracker
+      </button>
+
+      <div class="nav-section-label">Account</div>
+      <button class="nav-item" onclick="openModal()">
+        <span class="nav-icon">⚡</span> Upgrade to Pro
+      </button>
+      <button class="nav-item" onclick="navigate('settings', this)">
+        <span class="nav-icon">⚙️</span> Settings
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="upgrade-card" onclick="openModal()">
+        <h4>Unlock Pro Features</h4>
+        <p>Hospital finder, unlimited AI, PDF reports & more</p>
+        <button class="upgrade-btn">Upgrade — $9/mo</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <div class="top-bar">
+      <div class="top-bar-left">
+        <h1 id="topBarTitle">Dashboard</h1>
+        <p id="topBarSub">Wednesday, March 18, 2026 · Good afternoon, Ahmed</p>
+      </div>
+      <div class="top-bar-right">
+        <button class="icon-btn notification-dot" title="Notifications">🔔</button>
+        <button class="icon-btn" title="Search">🔎</button>
+        <button class="icon-btn" title="Settings" onclick="navigate('settings', null)">⚙️</button>
+        <div class="user-avatar" style="cursor:pointer;">AK</div>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <!-- ===== DASHBOARD PAGE ===== -->
+      <div class="page active" id="page-dashboard">
+        <div class="disclaimer">
+          <span>⚠️</span>
+          <strong>Medical Disclaimer:</strong> BioDx Guide provides health insights and educational information only — not medical diagnoses. Always consult a qualified healthcare professional for medical advice, diagnosis, or treatment.
+        </div>
+
+        <div class="welcome-banner">
+          <h2>Good afternoon, Ahmed 👋</h2>
+          <p>Your health snapshot is ready. You have no active symptom alerts. Last check was 3 days ago — your respiratory panel came back low risk.</p>
+          <div class="banner-actions">
+            <button class="btn-white" onclick="navigate('checker', document.querySelector('[onclick*=checker]'))">🔍 New Symptom Check</button>
+            <button class="btn-outline-white" onclick="navigate('results', document.querySelector('[onclick*=results]'))">View Last Results</button>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <div class="stat-icon" style="background:var(--bur-pale);">🔍</div>
+              <span class="stat-trend trend-up">+2 this week</span>
+            </div>
+            <div class="stat-number">12</div>
+            <div class="stat-label">Total symptom checks</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <div class="stat-icon" style="background:var(--sage-pale);">🛡️</div>
+              <span class="stat-trend trend-up">Improving</span>
+            </div>
+            <div class="stat-number">78</div>
+            <div class="stat-label">Health Score</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <div class="stat-icon" style="background:var(--gold-pale);">⚠️</div>
+              <span class="stat-trend trend-warn">1 pending</span>
+            </div>
+            <div class="stat-number">3</div>
+            <div class="stat-label">Tests recommended</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <div class="stat-icon" style="background:var(--beige-d);">💬</div>
+              <span class="stat-trend trend-neutral">This month</span>
+            </div>
+            <div class="stat-number">47</div>
+            <div class="stat-label">AI consultations</div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div>
+            <div class="card" style="margin-bottom:1.25rem;">
+              <div class="card-header">
+                <h3>🕐 Recent Checks</h3>
+                <span class="card-action" onclick="navigate('results', null)">View all →</span>
+              </div>
+              <div class="card-body">
+                <div class="check-item">
+                  <div class="check-dot" style="background:var(--gold);"></div>
+                  <div class="check-info">
+                    <div class="title">Fever + Fatigue + Headache</div>
+                    <div class="meta">Mar 15, 2026 · 4 symptoms · Infection pattern</div>
+                  </div>
+                  <span class="check-risk risk-med">Moderate</span>
+                </div>
+                <div class="check-item">
+                  <div class="check-dot" style="background:var(--sage);"></div>
+                  <div class="check-info">
+                    <div class="title">Cough + Runny nose</div>
+                    <div class="meta">Mar 10, 2026 · 2 symptoms · Respiratory</div>
+                  </div>
+                  <span class="check-risk risk-low">Low</span>
+                </div>
+                <div class="check-item">
+                  <div class="check-dot" style="background:var(--sage);"></div>
+                  <div class="check-info">
+                    <div class="title">Joint pain + Stiffness</div>
+                    <div class="meta">Feb 28, 2026 · 3 symptoms · Musculoskeletal</div>
+                  </div>
+                  <span class="check-risk risk-low">Low</span>
+                </div>
+                <div class="check-item">
+                  <div class="check-dot" style="background:var(--bur);"></div>
+                  <div class="check-info">
+                    <div class="title">Chest pain + Shortness of breath</div>
+                    <div class="meta">Feb 14, 2026 · 2 symptoms · Cardiovascular</div>
+                  </div>
+                  <span class="check-risk risk-high">High</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h3>⚡ Quick Actions</h3></div>
+              <div class="card-body">
+                <div class="quick-actions">
+                  <div class="qa-btn" onclick="navigate('checker', null)">
+                    <div class="qa-icon">🔍</div>
+                    <div class="qa-label">Check Symptoms</div>
+                    <div class="qa-desc">Start new analysis</div>
+                  </div>
+                  <div class="qa-btn" onclick="navigate('chat', null)">
+                    <div class="qa-icon">💬</div>
+                    <div class="qa-label">Ask AI Guide</div>
+                    <div class="qa-desc">Get health insights</div>
+                  </div>
+                  <div class="qa-btn" onclick="navigate('hospitals', null)">
+                    <div class="qa-icon">🏥</div>
+                    <div class="qa-label">Find Hospital</div>
+                    <div class="qa-desc">Pro feature</div>
+                  </div>
+                  <div class="qa-btn" onclick="navigate('tracker', null)">
+                    <div class="qa-icon">📈</div>
+                    <div class="qa-label">Health Tracker</div>
+                    <div class="qa-desc">View trends</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card" style="margin-bottom:1.25rem;">
+              <div class="card-header"><h3>🛡️ Health Score</h3></div>
+              <div class="card-body">
+                <div class="health-score-container">
+                  <div class="ring-wrapper">
+                    <svg class="ring-svg" width="140" height="140" viewBox="0 0 140 140">
+                      <circle cx="70" cy="70" r="58" fill="none" stroke="var(--beige-d)" stroke-width="12"/>
+                      <circle cx="70" cy="70" r="58" fill="none" stroke="var(--bur)" stroke-width="12"
+                        stroke-dasharray="364" stroke-dashoffset="80" stroke-linecap="round"
+                        style="transition: stroke-dashoffset 1.5s ease;"/>
+                    </svg>
+                    <div class="ring-text">
+                      <div class="ring-num">78</div>
+                      <div class="ring-label">/ 100</div>
+                    </div>
+                  </div>
+                  <div class="score-legend" style="margin-top:0.5rem;">
+                    <div class="legend-item"><div class="legend-dot" style="background:var(--bur);"></div><span class="legend-label">Cardiovascular</span><span class="legend-val">72</span></div>
+                    <div class="legend-item"><div class="legend-dot" style="background:var(--sage);"></div><span class="legend-label">Respiratory</span><span class="legend-val">85</span></div>
+                    <div class="legend-item"><div class="legend-dot" style="background:var(--gold);"></div><span class="legend-label">Metabolic</span><span class="legend-val">78</span></div>
+                    <div class="legend-item"><div class="legend-dot" style="background:var(--muted);"></div><span class="legend-label">Immunity</span><span class="legend-val">76</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h3>🌍 Regional Alerts</h3></div>
+              <div class="card-body">
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <div style="display:flex;align-items:flex-start;gap:10px;padding:0.75rem;background:var(--gold-pale);border-radius:var(--r-md);border:1px solid rgba(201,151,58,0.2);">
+                    <span style="font-size:18px;">🦠</span>
+                    <div>
+                      <div style="font-size:0.8rem;font-weight:700;color:var(--gold);">Influenza Season Active</div>
+                      <div style="font-size:0.74rem;color:var(--muted);margin-top:2px;">High activity in Islamabad region. Consider flu vaccination.</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:flex-start;gap:10px;padding:0.75rem;background:var(--sage-pale);border-radius:var(--r-md);border:1px solid rgba(163,177,138,0.2);">
+                    <span style="font-size:18px;">🌡️</span>
+                    <div>
+                      <div style="font-size:0.8rem;font-weight:700;color:var(--sage);">Air Quality: Moderate</div>
+                      <div style="font-size:0.74rem;color:var(--muted);margin-top:2px;">AQI 78 today. Sensitive groups should limit outdoor exposure.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SYMPTOM CHECKER PAGE ===== -->
+      <div class="page" id="page-checker">
+        <div class="disclaimer">
+          <span>⚠️</span>
+          <strong>Note:</strong> This tool provides health insights only. For emergencies, call your national emergency number immediately.
+        </div>
+        <div class="checker-layout">
+          <div>
+            <div class="checker-panel">
+              <div class="checker-header">
+                <h2>Symptom Intelligence Check</h2>
+                <p>Select your symptoms, rate severity, and provide context for a detailed analysis.</p>
+              </div>
+              <div class="progress-bar-wrap">
+                <div class="progress-steps">
+                  <div class="pstep active" id="pstep1"><div class="pstep-num">1</div><span class="pstep-label">Body System</span></div>
+                  <div class="pstep-line inactive" id="pline1"></div>
+                  <div class="pstep inactive" id="pstep2"><div class="pstep-num">2</div><span class="pstep-label">Symptoms</span></div>
+                  <div class="pstep-line inactive" id="pline2"></div>
+                  <div class="pstep inactive" id="pstep3"><div class="pstep-num">3</div><span class="pstep-label">Severity</span></div>
+                  <div class="pstep-line inactive" id="pline3"></div>
+                  <div class="pstep inactive" id="pstep4"><div class="pstep-num">4</div><span class="pstep-label">Profile</span></div>
+                </div>
+              </div>
+
+              <!-- Step 1: Body Systems -->
+              <div class="checker-step active" id="step1">
+                <div class="checker-body">
+                  <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.9rem;font-weight:700;color:var(--ink);margin-bottom:1rem;">Which body system is affected?</h3>
+                  <div class="body-systems">
+                    <button class="system-btn" onclick="selectSystem(this,'respiratory')"><div class="sys-icon">🫁</div><div class="sys-name">Respiratory</div><div class="sys-count">18 symptoms</div></button>
+                    <button class="system-btn" onclick="selectSystem(this,'cardiovascular')"><div class="sys-icon">❤️</div><div class="sys-name">Cardiovascular</div><div class="sys-count">14 symptoms</div></button>
+                    <button class="system-btn" onclick="selectSystem(this,'digestive')"><div class="sys-icon">🫃</div><div class="sys-name">Digestive</div><div class="sys-count">16 symptoms</div></button>
+                    <button class="system-btn" onclick="selectSystem(this,'neurological')"><div class="sys-icon">🧠</div><div class="sys-name">Neurological</div><div class="sys-count">20 symptoms</div></button>
+                    <button class="system-btn" onclick="selectSystem(this,'musculoskeletal')"><div class="sys-icon">🦴</div><div class="sys-name">Musculoskeletal</div><div class="sys-count">12 symptoms</div></button>
+                    <button class="system-btn" onclick="selectSystem(this,'immune')"><div class="sys-icon">🛡️</div><div class="sys-name">Immune / Systemic</div><div class="sys-count">22 symptoms</div></button>
+                    <button class="system-btn" onclick="selectSystem(this,'urinary')"><div class="sys-icon">🫀</div><div class="sys-name">Urinary / Renal</div><div class="sys-count">10 symptoms</div></button>
+                    <button class="system-btn" onclick="selectSystem(this,'endocrine')"><div class="sys-icon">⚗️</div><div class="sys-name">Endocrine / Hormonal</div><div class="sys-count">15 symptoms</div></button>
+                    <button class="system-btn" onclick="selectSystem(this,'skin')"><div class="sys-icon">🩹</div><div class="sys-name">Skin / Dermal</div><div class="sys-count">12 symptoms</div></button>
+                  </div>
+                  <p style="font-size:0.78rem;color:var(--muted);margin-top:0.75rem;">You can select multiple systems or skip to choose from all symptoms.</p>
+                </div>
+                <div class="checker-footer">
+                  <button class="btn-secondary" onclick="skipSystem()">Skip — Show All Symptoms</button>
+                  <button class="btn-primary" onclick="goStep(2)" id="step1Next" disabled>Next: Choose Symptoms →</button>
+                </div>
+              </div>
+
+              <!-- Step 2: Symptoms -->
+              <div class="checker-step" id="step2">
+                <div class="checker-body">
+                  <div class="symptom-search">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="Search symptoms..." id="symSearch" oninput="filterSymptoms(this.value)">
+                  </div>
+                  <div class="symptoms-list" id="symptomsList"></div>
+                  <div class="selected-count">Selected: <span id="selCount">0</span> symptoms</div>
+                </div>
+                <div class="checker-footer">
+                  <button class="btn-secondary" onclick="goStep(1)">← Back</button>
+                  <button class="btn-primary" onclick="goStep(3)" id="step2Next" disabled>Next: Rate Severity →</button>
+                </div>
+              </div>
+
+              <!-- Step 3: Severity -->
+              <div class="checker-step" id="step3">
+                <div class="checker-body">
+                  <div class="sev-section">
+                    <label>Overall Pain / Discomfort Level</label>
+                    <div class="pain-scale" id="painScale">
+                      <div class="pain-cell" style="background:#4CAF50;color:white;" onclick="setPain(1,this)">1</div>
+                      <div class="pain-cell" style="background:#8BC34A;color:white;" onclick="setPain(2,this)">2</div>
+                      <div class="pain-cell" style="background:#CDDC39;color:white;" onclick="setPain(3,this)">3</div>
+                      <div class="pain-cell" style="background:#FFEB3B;color:#555;" onclick="setPain(4,this)">4</div>
+                      <div class="pain-cell" style="background:#FFC107;color:white;" onclick="setPain(5,this)">5</div>
+                      <div class="pain-cell" style="background:#FF9800;color:white;" onclick="setPain(6,this)">6</div>
+                      <div class="pain-cell" style="background:#FF7043;color:white;" onclick="setPain(7,this)">7</div>
+                      <div class="pain-cell" style="background:#F44336;color:white;" onclick="setPain(8,this)">8</div>
+                      <div class="pain-cell" style="background:#C62828;color:white;" onclick="setPain(9,this)">9</div>
+                      <div class="pain-cell" style="background:#7B0020;color:white;" onclick="setPain(10,this)">10</div>
+                    </div>
+                    <div class="pain-scale-labels"><span>No pain</span><span>Moderate</span><span>Worst pain</span></div>
+                  </div>
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label>Duration of symptoms</label>
+                      <select id="duration">
+                        <option value="">Select duration</option>
+                        <option>Less than 24 hours</option>
+                        <option>1–3 days</option>
+                        <option>4–7 days</option>
+                        <option>1–2 weeks</option>
+                        <option>2–4 weeks</option>
+                        <option>1–3 months</option>
+                        <option>More than 3 months (chronic)</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label>Symptom onset</label>
+                      <select id="onset">
+                        <option>Sudden (within hours)</option>
+                        <option>Gradual (over days)</option>
+                        <option>Recurring / intermittent</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label>Symptoms worse at</label>
+                      <select>
+                        <option>Morning</option>
+                        <option>Night</option>
+                        <option>After activity</option>
+                        <option>After eating</option>
+                        <option>No specific pattern</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label>Temperature (if measured)</label>
+                      <input type="text" placeholder="e.g. 38.5°C or 101.3°F">
+                    </div>
+                  </div>
+                  <div style="margin-top:1rem;">
+                    <div class="toggle-row">
+                      <div><div class="toggle-label">Recent travel (last 30 days)</div><div class="toggle-desc">Affects regional disease risk</div></div>
+                      <label class="toggle"><input type="checkbox" id="travelToggle"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+                    </div>
+                    <div class="toggle-row">
+                      <div><div class="toggle-label">Currently taking medication</div><div class="toggle-desc">May interact with diagnosis</div></div>
+                      <label class="toggle"><input type="checkbox" id="medToggle"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+                    </div>
+                    <div class="toggle-row">
+                      <div><div class="toggle-label">Pre-existing conditions</div><div class="toggle-desc">Diabetes, hypertension, etc.</div></div>
+                      <label class="toggle"><input type="checkbox" id="condToggle"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+                    </div>
+                  </div>
+                </div>
+                <div class="checker-footer">
+                  <button class="btn-secondary" onclick="goStep(2)">← Back</button>
+                  <button class="btn-primary" onclick="goStep(4)">Next: Your Profile →</button>
+                </div>
+              </div>
+
+              <!-- Step 4: Profile -->
+              <div class="checker-step" id="step4">
+                <div class="checker-body">
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label>Age group</label>
+                      <select id="ageGroup">
+                        <option>Under 18</option>
+                        <option>18–25</option>
+                        <option selected>26–35</option>
+                        <option>36–45</option>
+                        <option>46–60</option>
+                        <option>60–75</option>
+                        <option>75+</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label>Biological sex</label>
+                      <select id="biSex">
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Intersex</option>
+                        <option>Prefer not to say</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label>Height</label>
+                      <input type="text" placeholder="e.g. 175 cm">
+                    </div>
+                    <div class="form-group">
+                      <label>Weight</label>
+                      <input type="text" placeholder="e.g. 70 kg">
+                    </div>
+                    <div class="form-group">
+                      <label>Smoking status</label>
+                      <select>
+                        <option>Non-smoker</option>
+                        <option>Former smoker</option>
+                        <option>Current smoker</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label>Physical activity</label>
+                      <select>
+                        <option>Sedentary</option>
+                        <option>Light (1–2x/week)</option>
+                        <option selected>Moderate (3–4x/week)</option>
+                        <option>Active (5+ days/week)</option>
+                      </select>
+                    </div>
+                    <div class="form-group full-col">
+                      <label>Additional notes (optional)</label>
+                      <textarea id="notes" placeholder="Any relevant details — recent events, family history, specific concerns..."></textarea>
+                    </div>
+                  </div>
+                </div>
+                <div class="checker-footer">
+                  <button class="btn-secondary" onclick="goStep(3)">← Back</button>
+                  <button class="btn-primary" onclick="runAnalysis()">🧬 Analyze Symptoms</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Preview Panel -->
+          <div class="live-preview">
+            <div class="lp-header">
+              <h3>Live Analysis Preview</h3>
+              <div class="lp-status"><div class="pulse-dot"></div> Updating</div>
+            </div>
+            <div class="lp-body">
+              <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:0.5rem;">Selected Symptoms</div>
+              <div class="lp-selected-symptoms" id="lpSymptoms">
+                <span class="lp-empty">Select symptoms to see live predictions...</span>
+              </div>
+              <div class="lp-divider"></div>
+              <div class="risk-meter">
+                <div class="risk-meter-label"><span>Risk Index</span><span id="riskPct">—</span></div>
+                <div class="risk-bar-track"><div class="risk-bar-fill" id="riskBar" style="width:0%;background:var(--sage);"></div></div>
+              </div>
+              <div class="lp-divider"></div>
+              <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:0.75rem;">Possible Conditions</div>
+              <div class="lp-predictions" id="lpPredictions">
+                <div class="lp-hint">Predictions will appear as you select symptoms</div>
+              </div>
+              <div class="lp-divider"></div>
+              <div class="lp-hint">⚕️ All predictions are for educational purposes only. Always consult a healthcare provider.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== RESULTS PAGE ===== -->
+      <div class="page" id="page-results">
+        <div class="disclaimer">⚠️ These results are for informational purposes only and do not constitute a medical diagnosis.</div>
+
+        <div class="risk-hero" style="margin-bottom:1.5rem;">
+          <div class="risk-hero-content">
+            <div class="risk-circle">
+              <svg style="transform:rotate(-90deg);" width="140" height="140" viewBox="0 0 140 140">
+                <circle cx="70" cy="70" r="58" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="12"/>
+                <circle cx="70" cy="70" r="58" fill="none" stroke="white" stroke-width="12"
+                  stroke-dasharray="364" stroke-dashoffset="127" stroke-linecap="round"/>
+              </svg>
+              <div class="risk-circle-text">
+                <div class="risk-num">65</div>
+                <div class="risk-of">/ 100</div>
+              </div>
+            </div>
+            <div class="risk-details">
+              <h2>Moderate Risk — Possible Infection</h2>
+              <p>Your symptom combination (Fever · Fatigue · Headache · Night sweats · Muscle aches) is consistent with an acute systemic infection — most likely viral (influenza, EBV) or bacterial. Confidence: <strong>Moderate–High (78%)</strong></p>
+              <div class="risk-chips">
+                <span class="risk-chip">5 Symptoms</span>
+                <span class="risk-chip">Immune / Systemic</span>
+                <span class="risk-chip">Severity: 7/10</span>
+                <span class="risk-chip highlight">See GP within 48h</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-grid-2" style="margin-bottom:1.5rem;">
+          <div class="card">
+            <div class="card-header"><h3>🔬 Differential Diagnosis</h3></div>
+            <div class="card-body">
+              <div class="diagnosis-list" id="diagnosisList">
+                <!-- Filled by JS -->
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>🗓️ Recommended Action Plan</h3></div>
+            <div class="card-body">
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-left"><div class="tl-num">1</div><div class="tl-line"></div></div>
+                  <div class="tl-content"><h4>Complete blood panel</h4><p>Get CBC, CRP, and ESR tests to quantify inflammation and identify infection source.</p><div class="tl-when">⏰ Within 24 hours</div></div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-left"><div class="tl-num">2</div><div class="tl-line"></div></div>
+                  <div class="tl-content"><h4>Visit your GP</h4><p>Schedule a consultation — bring these results. A physical exam will narrow the diagnosis.</p><div class="tl-when">⏰ Within 48 hours</div></div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-left"><div class="tl-num">3</div><div class="tl-line"></div></div>
+                  <div class="tl-content"><h4>Monitor temperature</h4><p>Check twice daily. If fever exceeds 39.5°C or symptoms rapidly worsen — seek emergency care.</p><div class="tl-when">⏰ Ongoing</div></div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-left"><div class="tl-num">4</div><div class="tl-line"></div></div>
+                  <div class="tl-content"><h4>Specialist referral (if needed)</h4><p>If blood results are inconclusive, your GP may refer to an Infectious Disease specialist.</p><div class="tl-when">⏰ 5–7 days if no improvement</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-grid-3" style="margin-bottom:1.5rem;">
+          <div class="card">
+            <div class="card-header"><h3>🧪 Recommended Diagnostic Tests</h3></div>
+            <div class="card-body">
+              <div class="test-grid">
+                <div class="test-card priority-1">
+                  <div class="test-icon">🩸</div>
+                  <div class="test-info">
+                    <h4>Complete Blood Count (CBC)</h4>
+                    <p>Measures WBC (elevated in infection), RBC, hemoglobin, platelets. Essential to determine infection type and severity.</p>
+                    <div class="test-meta"><span class="test-tag tag-urgent">Urgent</span><span class="test-tag tag-type">Blood test</span></div>
+                  </div>
+                </div>
+                <div class="test-card priority-1">
+                  <div class="test-icon">🔬</div>
+                  <div class="test-info">
+                    <h4>C-Reactive Protein (CRP)</h4>
+                    <p>Acute-phase protein that rises rapidly with bacterial infection. Distinguishes bacterial from viral. Level >100 mg/L suggests serious bacterial infection.</p>
+                    <div class="test-meta"><span class="test-tag tag-urgent">Urgent</span><span class="test-tag tag-type">Blood test</span></div>
+                  </div>
+                </div>
+                <div class="test-card priority-2">
+                  <div class="test-icon">🧫</div>
+                  <div class="test-info">
+                    <h4>Blood Culture (×2)</h4>
+                    <p>Detects bacteremia. Critical if fever is >38.5°C or patient appears systemically unwell. Guides antibiotic selection.</p>
+                    <div class="test-meta"><span class="test-tag tag-rec">Recommended</span><span class="test-tag tag-type">Culture</span></div>
+                  </div>
+                </div>
+                <div class="test-card priority-2">
+                  <div class="test-icon">🩺</div>
+                  <div class="test-info">
+                    <h4>Erythrocyte Sedimentation Rate (ESR)</h4>
+                    <p>Slower-rising inflammation marker. Useful for monitoring chronic conditions and ruling out autoimmune involvement.</p>
+                    <div class="test-meta"><span class="test-tag tag-rec">Recommended</span><span class="test-tag tag-type">Blood test</span></div>
+                  </div>
+                </div>
+                <div class="test-card priority-3">
+                  <div class="test-icon">🫁</div>
+                  <div class="test-info">
+                    <h4>Chest X-Ray</h4>
+                    <p>If respiratory symptoms are present. Rules out pneumonia, pleural effusion, or tuberculosis.</p>
+                    <div class="test-meta"><span class="test-tag tag-opt">Conditional</span><span class="test-tag tag-type">Imaging</span></div>
+                  </div>
+                </div>
+                <div class="test-card priority-3">
+                  <div class="test-icon">🦠</div>
+                  <div class="test-info">
+                    <h4>Influenza / COVID-19 Rapid Test</h4>
+                    <p>Quick antigen tests to rule in/out common seasonal viral infections. Results within 15–30 minutes.</p>
+                    <div class="test-meta"><span class="test-tag tag-opt">Conditional</span><span class="test-tag tag-type">Rapid test</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card" style="margin-bottom:1.25rem;">
+              <div class="card-header"><h3>🧬 Biological Pathways</h3></div>
+              <div class="card-body">
+                <div class="bio-accordion" id="bioAccordion">
+                  <div class="bio-item">
+                    <div class="bio-head" onclick="toggleBio(this.parentElement)">
+                      <div class="bio-icon" style="background:var(--bur-pale);">🔥</div>
+                      <div class="bio-head-text"><h4>Fever & Cytokine Storm</h4><p>Hypothalamic thermostat reset</p></div>
+                      <div class="bio-arrow">▼</div>
+                    </div>
+                    <div class="bio-content"><p>Macrophages detecting pathogens release IL-1β, IL-6, and TNF-α. These cytokines trigger prostaglandin E2 synthesis in the hypothalamus, raising the thermal set-point. This creates a hostile environment for pathogens while accelerating immune cell metabolism and antibody production.</p></div>
+                  </div>
+                  <div class="bio-item">
+                    <div class="bio-head" onclick="toggleBio(this.parentElement)">
+                      <div class="bio-icon" style="background:var(--sage-pale);">⚡</div>
+                      <div class="bio-head-text"><h4>Fatigue & Metabolic Shift</h4><p>Energy redirection to immunity</p></div>
+                      <div class="bio-arrow">▼</div>
+                    </div>
+                    <div class="bio-content"><p>Sickness behavior — fatigue, anorexia, social withdrawal — is actively mediated by the immune system via cytokine signaling to the brain. The body redirects glucose and amino acids from muscle to immune cells. This is adaptive, not a weakness.</p></div>
+                  </div>
+                  <div class="bio-item">
+                    <div class="bio-head" onclick="toggleBio(this.parentElement)">
+                      <div class="bio-icon" style="background:var(--gold-pale);">💦</div>
+                      <div class="bio-head-text"><h4>Night Sweats Pattern</h4><p>Cyclical thermoregulation</p></div>
+                      <div class="bio-arrow">▼</div>
+                    </div>
+                    <div class="bio-content"><p>Night sweats occur as fever cycles break — the hypothalamus rapidly lowers its set-point, activating sweat glands to dissipate accumulated heat. Nocturnal pattern specifically can indicate lymphatic involvement, TB, or cyclical viral activity (e.g., EBV).</p></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:0.75rem;">
+              <button class="btn-sage" style="flex:1;" onclick="navigate('hospitals', null)">🏥 Find Hospitals</button>
+              <button class="btn-secondary" style="flex:1;" onclick="navigate('chat', null)">💬 Ask AI</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== HOSPITAL FINDER ===== -->
+      <div class="page" id="page-hospitals">
+        <div id="hospitalProGate">
+          <div class="pro-gate">
+            <div class="gate-icon">🏥</div>
+            <h2>Hospital & Clinic Finder</h2>
+            <p>Locate nearby hospitals, specialist clinics, and diagnostic labs — filtered by your condition, distance, budget, and ratings.</p>
+            <div class="pro-features">
+              <span class="pro-feat">📍 GPS-based search</span>
+              <span class="pro-feat">⭐ Specialist matching</span>
+              <span class="pro-feat">💰 Budget filter</span>
+              <span class="pro-feat">🔬 Lab availability</span>
+              <span class="pro-feat">📞 Direct booking</span>
+            </div>
+            <button class="btn-gold" onclick="unlockHospitals()">⭐ Unlock with Pro — $9/mo</button>
+            <p style="font-size:0.78rem;color:var(--muted);margin-top:0;">Or <span style="color:var(--bur);cursor:pointer;font-weight:600;" onclick="unlockHospitals()">preview the feature</span> with demo data</p>
+          </div>
+        </div>
+        <div id="hospitalContent" style="display:none;">
+          <div class="disclaimer">📍 Location detected: Islamabad, Pakistan. Showing hospitals within selected radius.</div>
+          <div class="hospital-layout">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+                <h2 style="font-size:1.1rem;">Showing <span id="hospCount">8</span> facilities</h2>
+                <div style="display:flex;gap:8px;">
+                  <select style="padding:0.4rem 0.75rem;border:1.5px solid var(--beige-d);border-radius:var(--r-md);font-size:0.8rem;background:white;color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;outline:none;">
+                    <option>Sort: Best Match</option>
+                    <option>Sort: Distance</option>
+                    <option>Sort: Rating</option>
+                  </select>
+                </div>
+              </div>
+              <div class="hospital-cards" id="hospitalCards"></div>
+            </div>
+            <div class="hospital-filters">
+              <div class="filter-header"><h3>Refine Results</h3></div>
+              <div class="filter-body">
+                <div class="filter-group">
+                  <label>Facility Type</label>
+                  <div class="filter-pills">
+                    <div class="filter-pill active" onclick="this.classList.toggle('active')">All</div>
+                    <div class="filter-pill" onclick="this.classList.toggle('active')">Hospital</div>
+                    <div class="filter-pill" onclick="this.classList.toggle('active')">Clinic</div>
+                    <div class="filter-pill" onclick="this.classList.toggle('active')">Lab</div>
+                    <div class="filter-pill" onclick="this.classList.toggle('active')">Emergency</div>
+                  </div>
+                </div>
+                <div class="filter-group">
+                  <label>Specialist</label>
+                  <div class="filter-pills">
+                    <div class="filter-pill active" onclick="this.classList.toggle('active')">General</div>
+                    <div class="filter-pill" onclick="this.classList.toggle('active')">Internal Med.</div>
+                    <div class="filter-pill" onclick="this.classList.toggle('active')">Infectious Dis.</div>
+                    <div class="filter-pill" onclick="this.classList.toggle('active')">Cardiology</div>
+                    <div class="filter-pill" onclick="this.classList.toggle('active')">Neurology</div>
+                  </div>
+                </div>
+                <div class="filter-group">
+                  <label>Max Distance</label>
+                  <div class="range-filter">
+                    <input type="range" min="1" max="50" value="20" oninput="document.getElementById('distVal').textContent=this.value+' km'">
+                    <div class="range-val" id="distVal">20 km</div>
+                  </div>
+                </div>
+                <div class="filter-group">
+                  <label>Min Rating</label>
+                  <div class="filter-pills">
+                    <div class="filter-pill" onclick="toggleFilter(this)">Any</div>
+                    <div class="filter-pill" onclick="toggleFilter(this)">3+ ⭐</div>
+                    <div class="filter-pill active" onclick="toggleFilter(this)">4+ ⭐</div>
+                    <div class="filter-pill" onclick="toggleFilter(this)">4.5+ ⭐</div>
+                  </div>
+                </div>
+                <div class="filter-group">
+                  <label>Services</label>
+                  <div class="filter-pills">
+                    <div class="filter-pill" onclick="this.classList.toggle('active')">24/7 Emergency</div>
+                    <div class="filter-pill" onclick="this.classList.toggle('active')">Blood Tests</div>
+                    <div class="filter-pill" onclick="this.classList.toggle('active')">Imaging</div>
+                    <div class="filter-pill" onclick="this.classList.toggle('active')">ICU</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== AI CHAT PAGE ===== -->
+      <div class="page" id="page-chat">
+        <div class="chat-layout">
+          <div class="chat-main">
+            <div class="chat-header">
+              <div class="chat-avatar">🧬</div>
+              <div class="chat-header-info">
+                <h3>BioDx AI Health Guide</h3>
+                <p><span style="font-size:8px;">●</span> Online · Medical knowledge base · Educational only</p>
+              </div>
+              <div style="margin-left:auto;display:flex;gap:8px;">
+                <button class="icon-btn" title="Clear chat" onclick="clearChat()">🗑️</button>
+              </div>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+              <div class="chat-msg ai">
+                <div class="msg-av ai">🧬</div>
+                <div>
+                  <div class="msg-bubble">Hello! I'm your BioDx AI Health Guide — powered by advanced medical knowledge. I can explain symptoms, biological mechanisms, diagnostic tests, and help you understand your health better.<br><br>Based on your recent check, you may want to ask me about your <strong>fever and fatigue</strong>, or what your recommended CBC test involves. What would you like to know? 🩺</div>
+                  <div class="msg-time">BioDx Guide · Now</div>
+                </div>
+              </div>
+            </div>
+            <div class="chat-input-area">
+              <div class="quick-prompts">
+                <button class="qp-btn" onclick="sendQuick(this.textContent)">Why do I have a fever?</button>
+                <button class="qp-btn" onclick="sendQuick(this.textContent)">What does CBC test for?</button>
+                <button class="qp-btn" onclick="sendQuick(this.textContent)">Is my risk level serious?</button>
+                <button class="qp-btn" onclick="sendQuick(this.textContent)">What causes night sweats?</button>
+                <button class="qp-btn" onclick="sendQuick(this.textContent)">When to go to emergency?</button>
+              </div>
+              <div class="chat-input-row">
+                <input type="text" id="chatInput" placeholder="Ask about symptoms, tests, medications..." onkeydown="if(event.key==='Enter')sendChat()">
+                <button class="send-btn" onclick="sendChat()">➤</button>
+              </div>
+            </div>
+          </div>
+          <div class="chat-sidebar-panel">
+            <div class="card">
+              <div class="card-header"><h3>📋 Context from Last Check</h3></div>
+              <div class="card-body">
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <div style="display:flex;justify-content:space-between;font-size:0.8rem;"><span style="color:var(--muted);">Risk Level</span><span style="font-weight:700;color:var(--gold);">Moderate</span></div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.8rem;"><span style="color:var(--muted);">Symptoms</span><span style="font-weight:700;">5 selected</span></div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.8rem;"><span style="color:var(--muted);">Top Diagnosis</span><span style="font-weight:700;color:var(--bur);">Influenza</span></div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.8rem;"><span style="color:var(--muted);">Severity</span><span style="font-weight:700;">7/10</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3>💡 Suggested Topics</h3></div>
+              <div class="card-body">
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <div class="qa-btn" style="flex-direction:row;align-items:center;gap:8px;text-align:left;" onclick="sendQuick('Explain the immune response in detail')">
+                    <span>🦠</span>
+                    <div><div class="qa-label" style="font-size:0.8rem;">Immune response</div><div class="qa-desc" style="font-size:0.72rem;">How your body fights infection</div></div>
+                  </div>
+                  <div class="qa-btn" style="flex-direction:row;align-items:center;gap:8px;text-align:left;" onclick="sendQuick('What is influenza and how is it treated?')">
+                    <span>🤧</span>
+                    <div><div class="qa-label" style="font-size:0.8rem;">About Influenza</div><div class="qa-desc" style="font-size:0.72rem;">Symptoms, treatment, prevention</div></div>
+                  </div>
+                  <div class="qa-btn" style="flex-direction:row;align-items:center;gap:8px;text-align:left;" onclick="sendQuick('How do I prepare for a CBC blood test?')">
+                    <span>🩸</span>
+                    <div><div class="qa-label" style="font-size:0.8rem;">Preparing for CBC</div><div class="qa-desc" style="font-size:0.72rem;">Before and after your blood test</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3>⚠️ Emergency Signs</h3></div>
+              <div class="card-body">
+                <p style="font-size:0.78rem;color:var(--mid);line-height:1.6;margin-bottom:0.75rem;">Seek emergency care immediately if you have:</p>
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                  <div style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--bur);">⚡ Fever above 40°C / 104°F</div>
+                  <div style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--bur);">⚡ Difficulty breathing</div>
+                  <div style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--bur);">⚡ Chest pain or pressure</div>
+                  <div style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--bur);">⚡ Confusion or fainting</div>
+                  <div style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--bur);">⚡ Severe neck stiffness</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== HEALTH TRACKER PAGE ===== -->
+      <div class="page" id="page-tracker">
+        <div class="tracker-grid">
+          <div class="metric-card">
+            <div class="metric-header">
+              <h3>🌡️ Temperature Log</h3>
+              <span style="font-size:0.75rem;color:var(--muted);">Last 7 days</span>
+            </div>
+            <div class="metric-value">37.8°C</div>
+            <div class="metric-sub"><span class="trend-tag" style="background:var(--gold-pale);color:var(--gold);">↑ Elevated</span> Today's reading</div>
+            <div class="chart-area" style="margin-top:1rem;">
+              <svg class="sparkline" viewBox="0 0 280 80" preserveAspectRatio="none">
+                <defs><linearGradient id="tGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7B0020" stop-opacity="0.3"/><stop offset="100%" stop-color="#7B0020" stop-opacity="0"/></linearGradient></defs>
+                <path class="sparkline-path" d="M0,60 L40,55 L80,50 L120,40 L160,35 L200,30 L240,25 L280,20"/>
+                <path fill="url(#tGrad)" d="M0,60 L40,55 L80,50 L120,40 L160,35 L200,30 L240,25 L280,20 L280,80 L0,80 Z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-header">
+              <h3>🛡️ Health Score</h3>
+              <span style="font-size:0.75rem;color:var(--muted);">Last 30 days</span>
+            </div>
+            <div class="metric-value">78</div>
+            <div class="metric-sub"><span class="trend-tag" style="background:var(--sage-pale);color:var(--sage);">↑ +4pts</span> vs last month</div>
+            <div class="chart-area" style="margin-top:1rem;">
+              <svg class="sparkline" viewBox="0 0 280 80" preserveAspectRatio="none">
+                <defs><linearGradient id="sGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7A9B6A" stop-opacity="0.3"/><stop offset="100%" stop-color="#7A9B6A" stop-opacity="0"/></linearGradient></defs>
+                <path style="fill:none;stroke:var(--sage);stroke-width:2;stroke-linecap:round;" d="M0,70 L40,65 L80,60 L120,55 L160,45 L200,40 L240,38 L280,30"/>
+                <path fill="url(#sGrad)" d="M0,70 L40,65 L80,60 L120,55 L160,45 L200,40 L240,38 L280,30 L280,80 L0,80 Z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-header">
+              <h3>💤 Sleep Quality</h3>
+              <span style="font-size:0.75rem;color:var(--muted);">Average this week</span>
+            </div>
+            <div class="metric-value">6.2h</div>
+            <div class="metric-sub"><span class="trend-tag" style="background:var(--bur-pale);color:var(--bur);">↓ Disrupted</span> Night sweats noted</div>
+            <div style="margin-top:1rem;display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;align-items:center;gap:10px;font-size:0.78rem;"><span style="color:var(--muted);width:60px;">Mon</span><div style="flex:1;height:8px;background:var(--beige-d);border-radius:4px;overflow:hidden;"><div style="width:75%;height:100%;background:var(--bur);border-radius:4px;"></div></div><span style="color:var(--ink);font-weight:600;width:30px;text-align:right;">6h</span></div>
+              <div style="display:flex;align-items:center;gap:10px;font-size:0.78rem;"><span style="color:var(--muted);width:60px;">Tue</span><div style="flex:1;height:8px;background:var(--beige-d);border-radius:4px;overflow:hidden;"><div style="width:60%;height:100%;background:var(--gold);border-radius:4px;"></div></div><span style="color:var(--ink);font-weight:600;width:30px;text-align:right;">4.8h</span></div>
+              <div style="display:flex;align-items:center;gap:10px;font-size:0.78rem;"><span style="color:var(--muted);width:60px;">Wed</span><div style="flex:1;height:8px;background:var(--beige-d);border-radius:4px;overflow:hidden;"><div style="width:85%;height:100%;background:var(--sage);border-radius:4px;"></div></div><span style="color:var(--ink);font-weight:600;width:30px;text-align:right;">6.8h</span></div>
+              <div style="display:flex;align-items:center;gap:10px;font-size:0.78rem;"><span style="color:var(--muted);width:60px;">Thu</span><div style="flex:1;height:8px;background:var(--beige-d);border-radius:4px;overflow:hidden;"><div style="width:90%;height:100%;background:var(--sage);border-radius:4px;"></div></div><span style="color:var(--ink);font-weight:600;width:30px;text-align:right;">7.2h</span></div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-header">
+              <h3>🔬 Test Results Log</h3>
+              <span style="font-size:0.75rem;color:var(--muted);">Recent tests</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:0.5rem;">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:0.75rem;background:var(--sage-pale);border-radius:var(--r-md);">
+                <div><div style="font-size:0.82rem;font-weight:700;color:var(--ink);">CBC Panel</div><div style="font-size:0.72rem;color:var(--muted);">Mar 12, 2026</div></div>
+                <span style="background:var(--sage);color:white;font-size:0.7rem;font-weight:700;padding:3px 10px;border-radius:var(--r-full);">Normal</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:0.75rem;background:var(--gold-pale);border-radius:var(--r-md);">
+                <div><div style="font-size:0.82rem;font-weight:700;color:var(--ink);">CRP Test</div><div style="font-size:0.72rem;color:var(--muted);">Mar 12, 2026</div></div>
+                <span style="background:var(--gold);color:white;font-size:0.7rem;font-weight:700;padding:3px 10px;border-radius:var(--r-full);">Elevated</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:0.75rem;background:var(--sage-pale);border-radius:var(--r-md);">
+                <div><div style="font-size:0.82rem;font-weight:700;color:var(--ink);">Blood Pressure</div><div style="font-size:0.72rem;color:var(--muted);">Mar 15, 2026</div></div>
+                <span style="background:var(--sage);color:white;font-size:0.7rem;font-weight:700;padding:3px 10px;border-radius:var(--r-full);">Normal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SETTINGS PAGE ===== -->
+      <div class="page" id="page-settings">
+        <div style="max-width:680px;">
+          <div class="card" style="margin-bottom:1.25rem;">
+            <div class="card-header"><h3>👤 Profile Settings</h3></div>
+            <div class="card-body">
+              <div class="form-grid">
+                <div class="form-group"><label>Full Name</label><input type="text" value="Ahmed Khan"></div>
+                <div class="form-group"><label>Email</label><input type="email" value="ahmed@example.com"></div>
+                <div class="form-group"><label>Location</label><input type="text" value="Islamabad, Pakistan"></div>
+                <div class="form-group"><label>Preferred Language</label><select><option>English</option><option>Urdu</option><option>Arabic</option></select></div>
+              </div>
+              <button class="btn-primary" style="margin-top:1rem;">Save Changes</button>
+            </div>
+          </div>
+          <div class="card" style="margin-bottom:1.25rem;">
+            <div class="card-header"><h3>🔔 Notification Preferences</h3></div>
+            <div class="card-body">
+              <div class="toggle-row"><div><div class="toggle-label">Health check reminders</div><div class="toggle-desc">Weekly prompts to check in</div></div><label class="toggle"><input type="checkbox" checked><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+              <div class="toggle-row"><div><div class="toggle-label">Regional disease alerts</div><div class="toggle-desc">Outbreak & seasonal warnings</div></div><label class="toggle"><input type="checkbox" checked><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+              <div class="toggle-row"><div><div class="toggle-label">AI follow-up suggestions</div><div class="toggle-desc">Smart reminders for pending tests</div></div><label class="toggle"><input type="checkbox"><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>🔐 Privacy & Data</h3></div>
+            <div class="card-body">
+              <div class="toggle-row"><div><div class="toggle-label">Anonymous analytics</div><div class="toggle-desc">Help improve BioDx with anonymous usage data</div></div><label class="toggle"><input type="checkbox" checked><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+              <div class="toggle-row"><div><div class="toggle-label">Save symptom history</div><div class="toggle-desc">Keep records for trend analysis</div></div><label class="toggle"><input type="checkbox" checked><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+              <div style="margin-top:1rem;display:flex;gap:0.75rem;">
+                <button class="btn-secondary">Download My Data</button>
+                <button class="btn-secondary" style="color:var(--bur);border-color:rgba(123,0,32,0.3);">Delete Account</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end page-content -->
+  </main>
+</div>
+
+<script>
+// ===================== SYMPTOM DATABASE =====================
+const SYMPTOM_DB = {
+  respiratory: [
+    {id:'r1',name:'Dry cough',icon:'🤧',severity:'moderate'},
+    {id:'r2',name:'Wet / productive cough',icon:'🫁',severity:'moderate'},
+    {id:'r3',name:'Shortness of breath',icon:'😮‍💨',severity:'high'},
+    {id:'r4',name:'Wheezing',icon:'💨',severity:'moderate'},
+    {id:'r5',name:'Chest tightness',icon:'🫀',severity:'high'},
+    {id:'r6',name:'Runny nose',icon:'👃',severity:'low'},
+    {id:'r7',name:'Nasal congestion',icon:'🤧',severity:'low'},
+    {id:'r8',name:'Sore throat',icon:'🗣️',severity:'moderate'},
+    {id:'r9',name:'Hoarseness',icon:'🔇',severity:'low'},
+    {id:'r10',name:'Stridor (high-pitched breathing)',icon:'⚡',severity:'high'},
+    {id:'r11',name:'Hemoptysis (coughing blood)',icon:'🩸',severity:'high'},
+    {id:'r12',name:'Pleuritic chest pain',icon:'💔',severity:'high'},
+  ],
+  cardiovascular: [
+    {id:'c1',name:'Chest pain',icon:'💔',severity:'high'},
+    {id:'c2',name:'Palpitations',icon:'💓',severity:'moderate'},
+    {id:'c3',name:'Irregular heartbeat',icon:'📉',severity:'high'},
+    {id:'c4',name:'Rapid heart rate',icon:'⚡',severity:'moderate'},
+    {id:'c5',name:'Ankle swelling',icon:'🦶',severity:'moderate'},
+    {id:'c6',name:'Shortness of breath on exertion',icon:'😮‍💨',severity:'high'},
+    {id:'c7',name:'Fainting / syncope',icon:'😵',severity:'high'},
+    {id:'c8',name:'Leg pain on walking',icon:'🦵',severity:'moderate'},
+    {id:'c9',name:'Cold extremities',icon:'🥶',severity:'moderate'},
+    {id:'c10',name:'Cyanosis (bluish skin)',icon:'🫁',severity:'high'},
+  ],
+  digestive: [
+    {id:'d1',name:'Nausea',icon:'🤢',severity:'moderate'},
+    {id:'d2',name:'Vomiting',icon:'🤮',severity:'moderate'},
+    {id:'d3',name:'Abdominal pain',icon:'😣',severity:'moderate'},
+    {id:'d4',name:'Bloating',icon:'🫃',severity:'low'},
+    {id:'d5',name:'Diarrhea',icon:'💧',severity:'moderate'},
+    {id:'d6',name:'Constipation',icon:'😖',severity:'low'},
+    {id:'d7',name:'Blood in stool',icon:'🩸',severity:'high'},
+    {id:'d8',name:'Heartburn / GERD',icon:'🔥',severity:'low'},
+    {id:'d9',name:'Loss of appetite',icon:'🥺',severity:'moderate'},
+    {id:'d10',name:'Jaundice (yellow skin)',icon:'💛',severity:'high'},
+    {id:'d11',name:'Difficulty swallowing',icon:'🗣️',severity:'high'},
+    {id:'d12',name:'Upper abdominal cramping',icon:'😫',severity:'moderate'},
+  ],
+  neurological: [
+    {id:'n1',name:'Headache',icon:'🤕',severity:'moderate'},
+    {id:'n2',name:'Migraine with aura',icon:'⚡',severity:'moderate'},
+    {id:'n3',name:'Dizziness / vertigo',icon:'😵‍💫',severity:'moderate'},
+    {id:'n4',name:'Seizures',icon:'⚡',severity:'high'},
+    {id:'n5',name:'Memory loss',icon:'🧠',severity:'high'},
+    {id:'n6',name:'Confusion / brain fog',icon:'🌫️',severity:'moderate'},
+    {id:'n7',name:'Numbness / tingling',icon:'🖐️',severity:'moderate'},
+    {id:'n8',name:'Weakness in limbs',icon:'💪',severity:'high'},
+    {id:'n9',name:'Vision changes',icon:'👁️',severity:'high'},
+    {id:'n10',name:'Speech difficulty',icon:'🗣️',severity:'high'},
+    {id:'n11',name:'Loss of balance',icon:'🤸',severity:'moderate'},
+    {id:'n12',name:'Tremors',icon:'🤲',severity:'moderate'},
+    {id:'n13',name:'Facial drooping',icon:'😶',severity:'high'},
+    {id:'n14',name:'Severe neck stiffness',icon:'🦴',severity:'high'},
+  ],
+  musculoskeletal: [
+    {id:'m1',name:'Joint pain',icon:'🦴',severity:'moderate'},
+    {id:'m2',name:'Muscle aches (myalgia)',icon:'💪',severity:'moderate'},
+    {id:'m3',name:'Back pain',icon:'🔙',severity:'moderate'},
+    {id:'m4',name:'Morning stiffness',icon:'🌅',severity:'moderate'},
+    {id:'m5',name:'Swollen joints',icon:'🫧',severity:'moderate'},
+    {id:'m6',name:'Muscle weakness',icon:'📉',severity:'moderate'},
+    {id:'m7',name:'Bone pain',icon:'🦴',severity:'moderate'},
+    {id:'m8',name:'Limited range of motion',icon:'🔄',severity:'low'},
+  ],
+  immune: [
+    {id:'i1',name:'Fever',icon:'🌡️',severity:'moderate'},
+    {id:'i2',name:'Fatigue',icon:'😴',severity:'moderate'},
+    {id:'i3',name:'Night sweats',icon:'💦',severity:'moderate'},
+    {id:'i4',name:'Chills / rigors',icon:'🥶',severity:'moderate'},
+    {id:'i5',name:'Swollen lymph nodes',icon:'🦠',severity:'moderate'},
+    {id:'i6',name:'Unintentional weight loss',icon:'⚖️',severity:'high'},
+    {id:'i7',name:'Repeated infections',icon:'🔄',severity:'high'},
+    {id:'i8',name:'Prolonged healing',icon:'🩹',severity:'moderate'},
+    {id:'i9',name:'Oral ulcers',icon:'🫦',severity:'low'},
+    {id:'i10',name:'Butterfly facial rash',icon:'🦋',severity:'moderate'},
+    {id:'i11',name:'Photosensitivity',icon:'☀️',severity:'low'},
+    {id:'i12',name:'Easy bruising',icon:'💜',severity:'moderate'},
+  ],
+  urinary: [
+    {id:'u1',name:'Frequent urination',icon:'🚿',severity:'moderate'},
+    {id:'u2',name:'Painful urination',icon:'😣',severity:'moderate'},
+    {id:'u3',name:'Blood in urine',icon:'🩸',severity:'high'},
+    {id:'u4',name:'Cloudy urine',icon:'💧',severity:'moderate'},
+    {id:'u5',name:'Lower back / flank pain',icon:'🔙',severity:'moderate'},
+    {id:'u6',name:'Urinary urgency',icon:'⚡',severity:'moderate'},
+    {id:'u7',name:'Reduced urine output',icon:'📉',severity:'high'},
+    {id:'u8',name:'Pelvic pain',icon:'🫀',severity:'moderate'},
+  ],
+  endocrine: [
+    {id:'e1',name:'Excessive thirst',icon:'💧',severity:'moderate'},
+    {id:'e2',name:'Frequent urination (diabetes pattern)',icon:'🚿',severity:'moderate'},
+    {id:'e3',name:'Unexplained weight gain',icon:'⬆️',severity:'moderate'},
+    {id:'e4',name:'Unexplained weight loss',icon:'⬇️',severity:'high'},
+    {id:'e5',name:'Extreme fatigue',icon:'😴',severity:'moderate'},
+    {id:'e6',name:'Cold/heat intolerance',icon:'🌡️',severity:'moderate'},
+    {id:'e7',name:'Hair loss',icon:'💇',severity:'low'},
+    {id:'e8',name:'Dry skin / brittle nails',icon:'💅',severity:'low'},
+    {id:'e9',name:'Palpitations (thyroid)',icon:'💓',severity:'moderate'},
+    {id:'e10',name:'Goiter (neck swelling)',icon:'🗣️',severity:'moderate'},
+    {id:'e11',name:'Excessive sweating',icon:'💦',severity:'low'},
+    {id:'e12',name:'Mood swings',icon:'😤',severity:'low'},
+  ],
+  skin: [
+    {id:'sk1',name:'Rash',icon:'🔴',severity:'moderate'},
+    {id:'sk2',name:'Hives (urticaria)',icon:'🔶',severity:'moderate'},
+    {id:'sk3',name:'Itching (pruritus)',icon:'✋',severity:'low'},
+    {id:'sk4',name:'Blistering',icon:'💧',severity:'moderate'},
+    {id:'sk5',name:'Skin discoloration',icon:'🎨',severity:'moderate'},
+    {id:'sk6',name:'Dry / scaly skin',icon:'🧴',severity:'low'},
+    {id:'sk7',name:'Wounds that won\'t heal',icon:'🩹',severity:'high'},
+    {id:'sk8',name:'Petechiae (small red spots)',icon:'🔴',severity:'high'},
+    {id:'sk9',name:'Jaundice (yellowing)',icon:'💛',severity:'high'},
+  ]
+};
+
+// ===================== DIAGNOSIS DATABASE =====================
+const DIAGNOSIS_DB = {
+  infection: {
+    name: 'Acute Viral / Bacterial Infection',
+    icon: '🦠',
+    category: 'Infectious Disease',
+    triggers: ['i1','i2','i3','i4','i5','r2','r8','m2'],
+    description: 'Systemic infection with immune activation. Could be influenza, mononucleosis, or a bacterial pathogen.',
+    keyTests: ['CBC','CRP','ESR','Blood culture'],
+    specialist: 'GP / Infectious Disease',
+    urgency: 'Moderate'
+  },
+  influenza: {
+    name: 'Influenza (Seasonal Flu)',
+    icon: '🤧',
+    category: 'Respiratory / Viral',
+    triggers: ['i1','i2','i3','i4','r2','r8','m2','n1'],
+    description: 'Classic influenza presentation with rapid onset fever, myalgia, and respiratory symptoms.',
+    keyTests: ['Rapid flu antigen test','CBC','Chest X-ray if complicated'],
+    specialist: 'GP / Primary Care',
+    urgency: 'Low–Moderate'
+  },
+  pneumonia: {
+    name: 'Pneumonia',
+    icon: '🫁',
+    category: 'Respiratory',
+    triggers: ['r1','r2','r3','r12','i1','i2','r7'],
+    description: 'Lung parenchymal infection. Bacterial or viral. Look for pleuritic chest pain, productive cough, and fever.',
+    keyTests: ['Chest X-ray','Sputum culture','CBC','CRP'],
+    specialist: 'Pulmonologist / GP',
+    urgency: 'Moderate–High'
+  },
+  diabetes: {
+    name: 'Type 2 Diabetes Mellitus',
+    icon: '⚗️',
+    category: 'Endocrine / Metabolic',
+    triggers: ['e1','e2','i2','e3','e6','sk7'],
+    description: 'Characterized by insulin resistance and relative insulin deficiency with hyperglycemia.',
+    keyTests: ['Fasting blood glucose','HbA1c','Lipid panel','Kidney function'],
+    specialist: 'Endocrinologist / GP',
+    urgency: 'Low'
+  },
+  hypo_thyroid: {
+    name: 'Hypothyroidism',
+    icon: '⚗️',
+    category: 'Endocrine / Thyroid',
+    triggers: ['e3','e5','e6','e7','e8','e12','i2'],
+    description: 'Underactive thyroid producing insufficient thyroid hormone, slowing metabolism.',
+    keyTests: ['TSH','Free T4','Free T3','Anti-TPO antibodies'],
+    specialist: 'Endocrinologist',
+    urgency: 'Low'
+  },
+  uti: {
+    name: 'Urinary Tract Infection (UTI)',
+    icon: '🚿',
+    category: 'Urinary / Infectious',
+    triggers: ['u1','u2','u3','u4','u5','u6','i1'],
+    description: 'Bacterial infection of the urinary tract. Common, treatable, but can progress to pyelonephritis.',
+    keyTests: ['Urinalysis','Urine culture','CBC','Creatinine'],
+    specialist: 'GP / Urologist',
+    urgency: 'Moderate'
+  },
+  migraine: {
+    name: 'Migraine Disorder',
+    icon: '🧠',
+    category: 'Neurological',
+    triggers: ['n1','n2','n3','n9','i2','n7'],
+    description: 'Recurring headache disorder with neurological symptoms including aura, nausea, photophobia.',
+    keyTests: ['Clinical diagnosis','MRI if atypical','BP check'],
+    specialist: 'Neurologist',
+    urgency: 'Low'
+  },
+  cardiac: {
+    name: 'Cardiac Arrhythmia',
+    icon: '❤️',
+    category: 'Cardiovascular',
+    triggers: ['c1','c2','c3','c4','c6','c7','c10'],
+    description: 'Abnormal heart rhythm affecting cardiac output. Can range from benign to life-threatening.',
+    keyTests: ['ECG/EKG','Holter monitor 24h','Echocardiogram','Troponin'],
+    specialist: 'Cardiologist',
+    urgency: 'High'
+  },
+  rheumatoid: {
+    name: 'Rheumatoid Arthritis',
+    icon: '🦴',
+    category: 'Autoimmune / Rheumatic',
+    triggers: ['m1','m4','m5','m2','i5','i2','i10'],
+    description: 'Autoimmune inflammatory arthritis causing symmetric joint destruction and systemic inflammation.',
+    keyTests: ['RF','Anti-CCP','ANA','CRP','ESR'],
+    specialist: 'Rheumatologist',
+    urgency: 'Low–Moderate'
+  },
+  lupus: {
+    name: 'Systemic Lupus Erythematosus',
+    icon: '🦋',
+    category: 'Autoimmune',
+    triggers: ['i10','i1','i2','i3','i5','m1','sk1','n7'],
+    description: 'Systemic autoimmune disease affecting multiple organs. Butterfly rash is characteristic.',
+    keyTests: ['ANA','Anti-dsDNA','Complement C3/C4','CBC','Urinalysis'],
+    specialist: 'Rheumatologist',
+    urgency: 'Moderate'
+  }
+};
+
+// ===================== HOSPITAL DATABASE =====================
+const HOSPITALS_DB = [
+  {
+    name: 'Pakistan Institute of Medical Sciences',
+    short: 'PIMS Hospital',
+    type: 'Government Hospital',
+    distance: '3.2 km',
+    distNum: 3.2,
+    rating: 4.1,
+    tags: ['General','Emergency','ICU','Teaching Hospital'],
+    match: 94,
+    top: true,
+    specialist: 'Infectious Disease',
+    phone: '+92-51-9261170',
+    address: 'G-8/3, Islamabad',
+    icon: '🏥',
+    available: '24/7',
+    budget: 'Public'
+  },
+  {
+    name: 'Shifa International Hospital',
+    short: 'Shifa International',
+    type: 'Private Hospital',
+    distance: '5.8 km',
+    distNum: 5.8,
+    rating: 4.7,
+    tags: ['Multi-specialty','Emergency','Lab','Imaging'],
+    match: 91,
+    top: false,
+    specialist: 'Internal Medicine',
+    phone: '+92-51-111-911-911',
+    address: 'H-8/4, Islamabad',
+    icon: '🏨',
+    available: '24/7',
+    budget: 'Private'
+  },
+  {
+    name: 'Islamabad Diagnostic Centre',
+    short: 'IDC Labs',
+    type: 'Diagnostic Lab',
+    distance: '2.1 km',
+    distNum: 2.1,
+    rating: 4.5,
+    tags: ['Blood Tests','PCR','Imaging','CBC'],
+    match: 98,
+    top: false,
+    specialist: 'Pathology',
+    phone: '+92-51-2893251',
+    address: 'F-8 Markaz, Islamabad',
+    icon: '🔬',
+    available: '8am–10pm',
+    budget: 'Private'
+  },
+  {
+    name: 'CDA Hospital Islamabad',
+    short: 'CDA Hospital',
+    type: 'Government Hospital',
+    distance: '4.5 km',
+    distNum: 4.5,
+    rating: 3.8,
+    tags: ['General','Emergency','Affordable'],
+    match: 82,
+    top: false,
+    specialist: 'General Medicine',
+    phone: '+92-51-9201614',
+    address: 'G-6, Islamabad',
+    icon: '🏥',
+    available: '24/7',
+    budget: 'Public'
+  },
+  {
+    name: 'Maroof International Hospital',
+    short: 'Maroof Hospital',
+    type: 'Private Hospital',
+    distance: '7.2 km',
+    distNum: 7.2,
+    rating: 4.3,
+    tags: ['Multi-specialty','Lab','Pharmacy','Cardiology'],
+    match: 79,
+    top: false,
+    specialist: 'Cardiology',
+    phone: '+92-51-8437000',
+    address: 'F-10/1, Islamabad',
+    icon: '🏨',
+    available: '24/7',
+    budget: 'Private'
+  },
+  {
+    name: 'Federal Government Polyclinic',
+    short: 'PGMI Polyclinic',
+    type: 'Government Hospital',
+    distance: '3.8 km',
+    distNum: 3.8,
+    rating: 3.9,
+    tags: ['OPD','General','Free Services','Walk-in'],
+    match: 75,
+    top: false,
+    specialist: 'General Medicine',
+    phone: '+92-51-9204090',
+    address: 'G-5, Islamabad',
+    icon: '🏥',
+    available: '8am–8pm',
+    budget: 'Public'
+  },
+  {
+    name: 'Chughtai Lab Islamabad',
+    short: 'Chughtai Lab',
+    type: 'Diagnostic Lab',
+    distance: '1.8 km',
+    distNum: 1.8,
+    rating: 4.6,
+    tags: ['Home collection','All tests','Fast results'],
+    match: 96,
+    top: false,
+    specialist: 'Pathology / Diagnostics',
+    phone: '+92-51-111-456-789',
+    address: 'F-7 Markaz, Islamabad',
+    icon: '🔬',
+    available: '7am–11pm',
+    budget: 'Private'
+  },
+  {
+    name: 'Kulsum International Hospital',
+    short: 'KIH',
+    type: 'Private Hospital',
+    distance: '6.4 km',
+    distNum: 6.4,
+    rating: 4.2,
+    tags: ['Neurology','Orthopedics','ICU','Lab'],
+    match: 70,
+    top: false,
+    specialist: 'Neurology',
+    phone: '+92-51-2899000',
+    address: 'G-10/2, Islamabad',
+    icon: '🏨',
+    available: '24/7',
+    budget: 'Private'
+  }
+];
+
+// ===================== AI RESPONSES =====================
+const AI_RESPONSES = {
+  'fever': 'Fever is your immune system\'s strategic defense mechanism. When pathogens are detected, macrophages release cytokines (IL-1β, IL-6, TNF-α) that signal the hypothalamus to raise the body\'s temperature set-point via prostaglandin E2. This elevated temperature inhibits pathogen replication while accelerating immune cell activity. Fever between 37.5–38.5°C is generally protective; above 39.5°C warrants evaluation, and 40°C+ is a medical emergency.',
+  'cbc': 'A Complete Blood Count (CBC) is one of the most informative routine blood tests. It measures: White Blood Cells (WBC) — elevated in infection/inflammation; Red Blood Cells & Hemoglobin — detects anemia; Platelets — clotting function; and the Differential (WBC subtypes). High neutrophils suggest bacterial infection; elevated lymphocytes indicate viral. The CBC alone can often distinguish infection type, guiding treatment decisions.',
+  'night sweats': 'Night sweats occur when fever cycles break. As your immune system battles pathogens in waves, fever rises during active attack phases. When the immune assault pauses, the hypothalamus rapidly resets the temperature set-point downward — triggering rapid vasodilation and profuse sweating to dissipate heat. The nocturnal pattern specifically may indicate lymphatic involvement, tuberculosis, or Epstein-Barr virus (EBV/mono) with cyclical immune activity.',
+  'emergency': 'Seek emergency care immediately for: fever above 40°C, severe difficulty breathing, chest pain with left arm radiation, sudden severe headache ("thunderclap"), neck stiffness with fever (possible meningitis), confusion or loss of consciousness, facial drooping or sudden speech difficulty (stroke), uncontrolled bleeding, signs of sepsis (rapid heart rate + low BP + fever). For Islamabad: call emergency at 1122 (Rescue Punjab) or PIMS Emergency: +92-51-9261170.',
+  'influenza': 'Influenza is a highly contagious respiratory infection caused by influenza A or B viruses. Classic presentation: abrupt onset fever 38–40°C, severe myalgia, headache, and respiratory symptoms — distinguishable from common cold by the severity and systemic involvement. Treatment: rest, hydration, antipyretics. Antivirals (oseltamivir/Tamiflu) are most effective if started within 48 hours. Prevention: annual flu vaccination, hand hygiene.',
+  'immune': 'Your immune system has two arms: Innate immunity — immediate, non-specific response (neutrophils, macrophages, NK cells, complement). This fires within minutes. Adaptive immunity — specific, memory-forming response (T lymphocytes target infected cells; B lymphocytes produce antibodies). This takes 5–7 days. Your fever, fatigue, and swollen nodes indicate active innate + early adaptive response. The battle is happening — your body needs rest, hydration, and nutrition.',
+  'default': 'That\'s a great health question. Based on your current symptom profile — fever, fatigue, headache, night sweats — I can provide educational context. These symptoms collectively suggest active immune system engagement, most likely against an infectious agent. For specific answers about your situation, your GP can examine you physically and order targeted diagnostics. Would you like me to explain the biological mechanism of any specific symptom, or tell you more about the recommended diagnostic tests?'
+};
+
+// ===================== STATE =====================
+let selectedSystem = '';
+let selectedSymptoms = new Set();
+let painLevel = 0;
+let currentStep = 1;
+let isPro = false;
+
+// ===================== NAVIGATION =====================
+function navigate(page, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  if(btn) btn.classList.add('active');
+
+  const titles = {
+    dashboard: {t:'Dashboard', s:'Your health overview'},
+    checker: {t:'Symptom Checker', s:'Start a new diagnostic analysis'},
+    results: {t:'My Results', s:'Latest diagnostic insights'},
+    hospitals: {t:'Hospital Finder', s:'Find care near you'},
+    chat: {t:'AI Health Guide', s:'Chat with your health assistant'},
+    tracker: {t:'Health Tracker', s:'Monitor your wellness trends'},
+    settings: {t:'Settings', s:'Manage your account & preferences'}
+  };
+  if(titles[page]) {
+    document.getElementById('topBarTitle').textContent = titles[page].t;
+    document.getElementById('topBarSub').textContent = titles[page].s;
+  }
+  window.scrollTo(0, 0);
+}
+
+// ===================== SYMPTOM CHECKER =====================
+function selectSystem(btn, system) {
+  document.querySelectorAll('.system-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedSystem = system;
+  document.getElementById('step1Next').disabled = false;
+}
+function skipSystem() {
+  selectedSystem = 'all';
+  goStep(2);
+}
+function goStep(n) {
+  document.querySelectorAll('.checker-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('step'+n).classList.add('active');
+  currentStep = n;
+  updateProgress(n);
+  if(n === 2) loadSymptoms();
+}
+function updateProgress(n) {
+  for(let i=1;i<=4;i++){
+    const dot = document.getElementById('pstep'+i);
+    dot.className = 'pstep ' + (i<n?'done':i===n?'active':'inactive');
+    if(i<4) {
+      const line = document.getElementById('pline'+i);
+      if(line) line.className = 'pstep-line '+(i<n?'done':'inactive');
+    }
+  }
+}
+function loadSymptoms() {
+  const container = document.getElementById('symptomsList');
+  let symptoms = [];
+  if(selectedSystem && selectedSystem !== 'all') {
+    symptoms = SYMPTOM_DB[selectedSystem] || [];
+  } else {
+    Object.values(SYMPTOM_DB).forEach(sys => symptoms = symptoms.concat(sys));
+  }
+  container.innerHTML = symptoms.map(s => `
+    <div class="sym-pill ${selectedSymptoms.has(s.id)?'selected':''}"
+         onclick="toggleSymptom('${s.id}','${s.name}',this)"
+         data-name="${s.name.toLowerCase()}" data-id="${s.id}">
+      ${s.icon} ${s.name}
+    </div>
+  `).join('');
+  updateSelCount();
+}
+function toggleSymptom(id, name, el) {
+  if(selectedSymptoms.has(id)) {
+    selectedSymptoms.delete(id);
+    el.classList.remove('selected');
+  } else {
+    selectedSymptoms.add(id);
+    el.classList.add('selected');
+  }
+  updateSelCount();
+  updateLivePreview();
+}
+function updateSelCount() {
+  const c = selectedSymptoms.size;
+  document.getElementById('selCount').textContent = c;
+  document.getElementById('step2Next').disabled = c === 0;
+}
+function filterSymptoms(query) {
+  document.querySelectorAll('.sym-pill').forEach(p => {
+    const name = p.getAttribute('data-name');
+    p.style.display = name.includes(query.toLowerCase()) ? '' : 'none';
+  });
+}
+
+// ===================== PAIN SCALE =====================
+function setPain(n, el) {
+  document.querySelectorAll('.pain-cell').forEach((c,i) => {
+    c.classList.toggle('selected', i < n);
+  });
+  painLevel = n;
+}
+
+// ===================== LIVE PREVIEW =====================
+function updateLivePreview() {
+  const lpDiv = document.getElementById('lpSymptoms');
+  const symIds = [...selectedSymptoms];
+  if(symIds.length === 0) {
+    lpDiv.innerHTML = '<span class="lp-empty">Select symptoms to see live predictions...</span>';
+    document.getElementById('riskPct').textContent = '—';
+    document.getElementById('riskBar').style.width = '0%';
+    document.getElementById('lpPredictions').innerHTML = '<div class="lp-hint">Predictions will appear as you select symptoms</div>';
+    return;
+  }
+  // Build tags
+  let tagsHTML = '';
+  const allSyms = Object.values(SYMPTOM_DB).flat();
+  symIds.slice(0,6).forEach(id => {
+    const sym = allSyms.find(s => s.id === id);
+    if(sym) tagsHTML += `<div class="lp-sym-tag">${sym.icon} ${sym.name} <button onclick="removeSymptom('${id}')">×</button></div>`;
+  });
+  if(symIds.length > 6) tagsHTML += `<div class="lp-sym-tag">+${symIds.length - 6} more</div>`;
+  lpDiv.innerHTML = tagsHTML;
+
+  // Risk score
+  const riskScore = Math.min(95, 20 + symIds.length * 8 + (painLevel || 0) * 2);
+  document.getElementById('riskPct').textContent = riskScore + '/100';
+  const riskBar = document.getElementById('riskBar');
+  riskBar.style.width = riskScore + '%';
+  riskBar.style.background = riskScore < 35 ? 'var(--sage)' : riskScore < 65 ? 'var(--gold)' : 'var(--bur)';
+
+  // Predictions
+  const matches = [];
+  Object.values(DIAGNOSIS_DB).forEach(diag => {
+    const overlap = diag.triggers.filter(t => selectedSymptoms.has(t)).length;
+    if(overlap > 0) {
+      const pct = Math.round((overlap / diag.triggers.length) * 100);
+      matches.push({...diag, pct, overlap});
+    }
+  });
+  matches.sort((a,b) => b.pct - a.pct);
+  const top3 = matches.slice(0,3);
+  if(top3.length === 0) {
+    document.getElementById('lpPredictions').innerHTML = '<div class="lp-hint">Add more symptoms for better predictions</div>';
+    return;
+  }
+  document.getElementById('lpPredictions').innerHTML = top3.map(m => `
+    <div class="pred-item">
+      <div class="pred-icon">${m.icon}</div>
+      <div class="pred-info">
+        <div class="pred-name">${m.name}</div>
+        <div class="pred-confidence">${m.category}</div>
+      </div>
+      <div class="pred-pct">${m.pct}%</div>
+    </div>
+  `).join('');
+}
+function removeSymptom(id) {
+  selectedSymptoms.delete(id);
+  document.querySelector(`.sym-pill[data-id="${id}"]`)?.classList.remove('selected');
+  updateSelCount();
+  updateLivePreview();
+}
+
+// ===================== ANALYSIS =====================
+function runAnalysis() {
+  if(selectedSymptoms.size === 0) {
+    goStep(2);
+    return;
+  }
+  const overlay = document.getElementById('analysisOverlay');
+  overlay.style.display = 'flex';
+  const checks = ['ac1','ac2','ac3','ac4','ac5'];
+  checks.forEach(id => document.getElementById(id).classList.remove('done'));
+  let i = 0;
+  const iv = setInterval(() => {
+    if(i < checks.length) {
+      document.getElementById(checks[i]).classList.add('done');
+      i++;
+    } else {
+      clearInterval(iv);
+      buildResults();
+      setTimeout(() => {
+        overlay.style.display = 'none';
+        navigate('results', document.querySelector('[onclick*=results]'));
+      }, 600);
+    }
+  }, 500);
+}
+function buildResults() {
+  const symIds = [...selectedSymptoms];
+  const matches = [];
+  Object.values(DIAGNOSIS_DB).forEach(diag => {
+    const overlap = diag.triggers.filter(t => selectedSymptoms.has(t)).length;
+    if(overlap > 0) {
+      const pct = Math.round(Math.min(95, (overlap / Math.min(diag.triggers.length, symIds.length)) * 100));
+      matches.push({...diag, pct});
+    }
+  });
+  matches.sort((a,b) => b.pct - a.pct);
+  const dl = document.getElementById('diagnosisList');
+  if(matches.length === 0) {
+    dl.innerHTML = '<p style="color:var(--muted);font-size:0.85rem;">Insufficient symptom data for prediction. Please select more specific symptoms.</p>';
+    return;
+  }
+  dl.innerHTML = matches.slice(0,4).map((m, idx) => `
+    <div class="diag-item ${idx===0?'primary':''} ${idx===0?'expanded':''}" onclick="toggleDiag(this)">
+      <div class="diag-head ${idx===0?'primary':''}">
+        <div class="diag-icon">${m.icon}</div>
+        <div class="diag-meta">
+          <h4>${m.name}</h4>
+          <p>${m.category} · ${m.specialist}</p>
+        </div>
+        <div class="diag-conf">
+          <div class="conf-bar"><div class="conf-fill" style="width:${m.pct}%"></div></div>
+          <div class="conf-pct">${m.pct}% match</div>
+        </div>
+      </div>
+      <div class="diag-body">
+        <p>${m.description}</p>
+        <p><strong>Key tests:</strong> ${m.keyTests.join(' · ')}</p>
+        <p><strong>Urgency:</strong> ${m.urgency}</p>
+      </div>
+    </div>
+  `).join('');
+}
+function toggleDiag(el) {
+  el.classList.toggle('expanded');
+}
+function toggleBio(el) {
+  el.classList.toggle('expanded');
+}
+
+// ===================== HOSPITALS =====================
+function unlockHospitals() {
+  document.getElementById('hospitalProGate').style.display = 'none';
+  document.getElementById('hospitalContent').style.display = 'block';
+  renderHospitals();
+}
+function renderHospitals() {
+  const container = document.getElementById('hospitalCards');
+  container.innerHTML = HOSPITALS_DB.map(h => `
+    <div class="hospital-card ${h.top?'top-pick':''}">
+      ${h.top?'<div class="top-pick-badge">Best Match</div>':''}
+      <div class="hosp-top">
+        <div class="hosp-avatar">${h.icon}</div>
+        <div class="hosp-info">
+          <h4>${h.name}</h4>
+          <p>${h.address} · ${h.type}</p>
+        </div>
+        <div class="hosp-dist">${h.distance}</div>
+      </div>
+      <div class="hosp-meta">
+        ${h.tags.map(t=>`<span class="hosp-tag">${t}</span>`).join('')}
+        <span class="hosp-rating">⭐ ${h.rating}</span>
+        <span class="hosp-match">${h.match}% match</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;font-size:0.78rem;color:var(--muted);">
+        <span>🕐 ${h.available}</span>
+        <span>💊 ${h.specialist}</span>
+        <span>💰 ${h.budget}</span>
+      </div>
+      <div class="hosp-actions">
+        <button class="btn-sm-primary" onclick="alert('Booking feature — calls ${h.phone}')">Book Appointment</button>
+        <button class="btn-sm-outline" onclick="alert('Directions to ${h.address}')">Get Directions</button>
+        <button class="btn-sm-outline" onclick="window.open('tel:${h.phone}')">📞</button>
+      </div>
+    </div>
+  `).join('');
+}
+function toggleFilter(el) {
+  el.parentElement.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ===================== CHAT =====================
+const API_URL = 'https://api.anthropic.com/v1/messages';
+function getAIReply(msg) {
+  const lower = msg.toLowerCase();
+  if(lower.includes('fever') || lower.includes('temperature')) return AI_RESPONSES['fever'];
+  if(lower.includes('cbc') || lower.includes('blood count')) return AI_RESPONSES['cbc'];
+  if(lower.includes('night') || lower.includes('sweat')) return AI_RESPONSES['night sweats'];
+  if(lower.includes('emergency') || lower.includes('urgent') || lower.includes('911') || lower.includes('ambulance')) return AI_RESPONSES['emergency'];
+  if(lower.includes('flu') || lower.includes('influenza')) return AI_RESPONSES['influenza'];
+  if(lower.includes('immune') || lower.includes('immunity') || lower.includes('white blood')) return AI_RESPONSES['immune'];
+  return AI_RESPONSES['default'];
+}
+function appendMsg(content, type) {
+  const msgs = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'chat-msg ' + type;
+  const now = new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  if(type === 'ai') {
+    div.innerHTML = `<div class="msg-av ai">🧬</div><div><div class="msg-bubble">${content}</div><div class="msg-time">BioDx Guide · ${now}</div></div>`;
+  } else {
+    div.innerHTML = `<div><div class="msg-bubble">${content}</div><div class="msg-time">${now}</div></div><div class="msg-av user">👤</div>`;
+  }
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+function showTyping() {
+  const msgs = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.id = 'typingInd';
+  div.className = 'chat-msg ai';
+  div.innerHTML = '<div class="msg-av ai">🧬</div><div><div class="msg-bubble"><div class="typing-ind"><div class="t-dot"></div><div class="t-dot"></div><div class="t-dot"></div></div></div></div>';
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+function removeTyping() {
+  document.getElementById('typingInd')?.remove();
+}
+async function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if(!msg) return;
+  input.value = '';
+  appendMsg(msg, 'user');
+  showTyping();
+  try {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: `You are BioDx Guide AI, a professional health information assistant built on biomedical science. Provide accurate, science-based health education about symptoms, biological mechanisms, diagnostic tests, medications, and medical conditions. Always:
+1. Emphasize that you provide educational information ONLY, not medical diagnoses
+2. Use accurate medical terminology with accessible explanations
+3. Include biological mechanisms when relevant
+4. Recommend professional consultation for personal medical decisions
+5. Be concise but thorough (3-6 sentences typically)
+6. For emergencies, always direct to emergency services immediately
+Current user profile: Location: Islamabad, Pakistan. Recent symptoms: fever, fatigue, headache, night sweats, muscle aches. Provisional assessment: moderate risk, possible infection/influenza.`,
+        messages: [{role: 'user', content: msg}]
+      })
+    });
+    const data = await res.json();
+    removeTyping();
+    const reply = data.content?.[0]?.text || getAIReply(msg);
+    appendMsg(reply, 'ai');
+  } catch(e) {
+    removeTyping();
+    appendMsg(getAIReply(msg), 'ai');
+  }
+}
+function sendQuick(text) {
+  document.getElementById('chatInput').value = text;
+  sendChat();
+}
+function clearChat() {
+  const msgs = document.getElementById('chatMessages');
+  msgs.innerHTML = `<div class="chat-msg ai"><div class="msg-av ai">🧬</div><div><div class="msg-bubble">Chat cleared. Ready for your health questions! How can I help you today?</div><div class="msg-time">BioDx Guide · Now</div></div></div>`;
+}
+
+// ===================== MODAL =====================
+function openModal() { document.getElementById('upgradeModal').classList.add('show'); }
+function closeModal() { document.getElementById('upgradeModal').classList.remove('show'); }
+function activatePro() {
+  isPro = true;
+  document.getElementById('planBadge').textContent = 'Pro';
+  document.getElementById('planBadge').className = 'plan-badge';
+  document.querySelector('.upgrade-card').style.display = 'none';
+  closeModal();
+  navigate('hospitals', null);
+  unlockHospitals();
+}
+document.getElementById('upgradeModal').addEventListener('click', function(e) {
+  if(e.target === this) closeModal();
+});
+
+// ===================== INIT =====================
+document.addEventListener('DOMContentLoaded', () => {
+  buildResults();
+});
+</script>
+</body>
+</html>
